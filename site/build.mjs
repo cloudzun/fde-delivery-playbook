@@ -21,7 +21,7 @@ const GUIDE_CHAPTERS = [
     title: "第 1 章 用例筛选与立项",
     gate: "排除非智能体 → 双维检核",
     deliverable: "《用例筛选表》",
-    summary: "先排除更简单的规则、预测模型与单次调用，再用技术面、商业面与准备度清单分流四个去向。",
+    summary: "先排除规则、模型与单次调用等简单解法，再按技术、商业与准备度分流去向。",
     labSlug: "01-use-case-triage",
     screen: 1
   },
@@ -32,7 +32,7 @@ const GUIDE_CHAPTERS = [
     title: "第 2 章 需求探索与基线采集",
     gate: "访谈挖隐性规则 → 基线存档",
     deliverable: "基线报告 & ARD v0.1",
-    summary: "通过访谈跟岗挖出旧文档没写的隐性规则与口径冲突，第一天启动权限与安全评审并采集基线。",
+    summary: "访谈跟岗挖出旧文档漏掉的隐性规则，首日发起权限评审并留存基线。",
     labSlug: "02-discovery-and-baseline",
     screen: 2
   },
@@ -43,7 +43,7 @@ const GUIDE_CHAPTERS = [
     title: "第 3 章 目标流程与方案设计",
     gate: "开建前书面确认验收标准",
     deliverable: "目标泳道 & 验收清单",
-    summary: "把目标流程画到与现行流程同颗粒度，划清人机分工、不可逆红线人工检查点与单一业务决策人。",
+    summary: "目标流程画到与现状同细，划清人机分工、不可逆红线检查点与唯一决策人。",
     labSlug: "03-target-workflow-design",
     screen: 3
   },
@@ -54,7 +54,7 @@ const GUIDE_CHAPTERS = [
     title: "第 4 章 试点设计与 30 天激活",
     gate: "ROI 有分母 → 第 30 天有结论",
     deliverable: "Delivery Plan Pack",
-    summary: "划定首批团队与范围，用基线做分母搭建 ROI 计分卡，安排从监督使用到委托给智能体的过渡节奏。",
+    summary: "选定首批团队，用基线算清 ROI，规划从监督到委托的 30 天节奏。",
     labSlug: "04-pilot-and-30d-activation",
     screen: 4
   },
@@ -65,7 +65,7 @@ const GUIDE_CHAPTERS = [
     title: "第 5 章 交付执行与质量门",
     gate: "黄金集达标 → 影子模式验证",
     deliverable: "评测报告 & 影子证据包",
-    summary: "用真实案件构建黄金数据集与锁定验证集，按错误代价加权评分，用四步调优循环与影子模式验证信心。",
+    summary: "用真实案件建黄金集与验证集，按错误代价加权评分，经调优与影子模式验证。",
     labSlug: "05-delivery-and-quality-gates",
     screen: 5
   },
@@ -76,7 +76,7 @@ const GUIDE_CHAPTERS = [
     title: "第 6 章 上线签核与分阶段推出",
     gate: "书面签核 & 无需开会即回滚",
     deliverable: "签核包 & 推出回滚预案",
-    summary: "基于已锁定标准与影子证据做近乎流程化的放行或暂缓决定，写清切流、回滚触发条件与一线沟通。",
+    summary: "对照锁定标准与影子证据书面签核，写清分阶段放行、回滚触发线与一线培训。",
     labSlug: "06-signoff-and-rollout",
     screen: 6
   },
@@ -87,7 +87,7 @@ const GUIDE_CHAPTERS = [
     title: "第 7 章 运维交接与持续改进",
     gate: "变更回归 & SOP 同步更新",
     deliverable: "维护四件套 & 告警清单",
-    summary: "交接给原建设团队之外的负责人，持续监控质量漂移与单件成本，错案回填黄金数据集并同步 SOP。",
+    summary: "移交给内部团队长期维护，持续监控质量漂移与成本，错案回填并同步 SOP。",
     labSlug: "07-operations-handover",
     screen: 7
   }
@@ -106,14 +106,14 @@ const LAB_MANUALS = [
 ];
 
 const DELIVERABLES = [
-  { tag: "CH 01", title: "用例筛选表", sub: "两道检核、四条标准、去向与补齐清单" },
-  { tag: "CH 02", title: "ARD v0.1 & 基线报告", sub: "七部分需求文档 + 开工前 ROI 分母" },
-  { tag: "CH 03", title: "目标流程与验收标准", sub: "同颗粒度泳道、人机分工与不可逆红线" },
-  { tag: "CH 04", title: "Delivery Plan Pack", sub: "试点设计书、ROI 计分卡、种子用户计划" },
-  { tag: "CH 05", title: "黄金数据集与评分器", sub: "真实快照、锁定验证集、代价加权评分" },
-  { tag: "CH 05", title: "影子模式证据包", sub: "并行验证质量、延迟与单件成本对照" },
-  { tag: "CH 06", title: "上线签核与回滚预案", sub: "放行/暂缓书面决定与无会议回滚触发线" },
-  { tag: "CH 07", title: "运维交接四件套", sub: "运行手册、评测套件、规则配置、回滚流程" }
+  { tag: "CH 01", title: "用例筛选表", sub: "两道检核、去向与补齐清单" },
+  { tag: "CH 02", title: "ARD v0.1 & 基线报告", sub: "七部分需求文档与 ROI 分母" },
+  { tag: "CH 03", title: "目标流程与验收标准", sub: "目标泳道、分工与红线检查点" },
+  { tag: "CH 04", title: "Delivery Plan Pack", sub: "试点设计、ROI 与种子用户计划" },
+  { tag: "CH 05", title: "黄金数据集与评分器", sub: "真实快照、验证集与加权评分" },
+  { tag: "CH 05", title: "影子模式证据包", sub: "质量、延迟与单件成本对照" },
+  { tag: "CH 06", title: "上线签核与回滚预案", sub: "书面放行决定与回滚触发线" },
+  { tag: "CH 07", title: "运维交接四件套", sub: "手册、评测、配置与回滚流程" }
 ];
 
 function escapeHtml(s) {
@@ -331,7 +331,7 @@ function buildHome() {
           <span class="stage-gate">零改代码跨场景复用</span>
         </div>
         <h3>能力回注第二场景</h3>
-        <p>不改评分器与通用协议，仅替换 <code>domain_model.yaml</code> 与数据，将售后工单底座直接复用到 IT 服务台。</p>
+        <p>不改评分器与通用协议，仅替换 <code>domain_model.yaml</code> 与数据，即可复用至 IT 服务台。</p>
         <div class="stage-deliver">核心验证：<strong>IT 红线 0 漏检 · 93.3% 准确率</strong></div>
         <div class="stage-links">
           <a href="/labs/08-scenario-b-backflow/">读实验 8</a>
@@ -353,8 +353,8 @@ function buildHome() {
       <div class="eyebrow">// OPEN PLAYBOOK · 开源企业级 AI 智能体交付方法论</div>
       <h1>把 AI 智能体从 Demo<br>做成<span class="grad-text">可签核的生产系统</span></h1>
       <p class="hero-sub">
-        基于 Anthropic 公开的 FDE（前沿部署工程师）工程实践独立整理并原创扩展。<br>
-        全开源提供 7 章中文实战手册、8 屏零门槛交互演练、340+ 条埋坑模拟工单与纯标准库双模评测沙盒。
+        <span class="hero-line">基于 Anthropic 公开的 FDE 工程实践独立整理并扩展，面向一线交付团队开源。</span>
+        <span class="hero-line">含 7 章中文手册、8 屏交互演练，以及可离线可实跑的工单评测沙盒。</span>
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/lab/">在线体验 8 屏实战演练 →</a>
@@ -456,10 +456,10 @@ function buildHome() {
           <div class="section-kicker">// AUTHOR &amp; ENTERPRISE ENABLEMENT</div>
           <h3>由程尊华独立整理并开源维护</h3>
           <p>
-            原微软（中国）解决方案技术专家（TSP）· 前埃森哲技术经理 · 微软 MCT Regional Lead（2018–2023）· 连续 6 年 Microsoft MVP · 25 年企业 IT 实战与内训经验（累计授课 10,000+ 小时，覆盖金融、电信、能源与制造等行业 14,000+ 技术骨干与管理者）。
+            原微软（中国）解决方案技术专家（TSP）· 前埃森哲技术经理 · MCT Regional Lead（2018–2023）· 连续 6 年 Microsoft MVP。25 年企业 IT 实战与内训经验，累计授课 10,000+ 小时，覆盖金融、电信、能源与制造等行业 14,000+ 技术骨干与管理者。
           </p>
           <p>
-            本开源手册聚焦单项目 7 步交付方法论；如果你的团队需要更贴合本土企业场景的 <strong>原创 FDE 完整课程体系（2–7 天实战内训 / 试点陪跑）</strong>，欢迎访问主站了解详情。
+            本手册聚焦单项目 7 步交付方法论。如需贴合本土团队的 <strong>原创 FDE 完整课程体系（2–7 天内训 / 试点陪跑）</strong>，欢迎访问主站了解。
           </p>
         </div>
         <div class="author-actions">
@@ -505,7 +505,7 @@ function buildGuide() {
     <div class="page-header">
       <div class="eyebrow">// GUIDE · 7 章方法论指南</div>
       <h1>AI 智能体交付方法论（7 章完整版）</h1>
-      <p>全书约 2.5 万汉字，贯穿「某服务型企业·售后工单处理」真实感案例，内置 16 张语义六色 Mermaid 流程图。建议按顺序阅读，并在每章末尾进入对应交互屏与实验手册动手验证。</p>
+      <p>全书约 2.5 万汉字，贯穿售后工单案例，内置 16 张流程图。建议按序阅读并结合实验动手验证。</p>
     </div>
     <div class="roadmap-grid">
       ${listCards}
@@ -739,7 +739,7 @@ python3 runner/eval_runner.py scenario-b --mode offline`;
     <div class="page-header">
       <div class="eyebrow">// HANDS-ON LABS &amp; SANDBOX</div>
       <h1>8 单元实验手册与双模评测沙盒</h1>
-      <p>配套纯 Python 3 标准库双模评测脚本（零第三方依赖），支持无密钥离线轨迹回放与实机调用任意 OpenAI 兼容模型接口，并附带通用 <code>SKILL.md</code> 能力包。</p>
+      <p>配套纯 Python 标准库评测脚本，零第三方依赖。支持无密钥离线回放与实调模型接口，并附通用 <code>SKILL.md</code> 能力包。</p>
     </div>
 
     <div class="panel" style="margin-bottom:24px">
@@ -888,10 +888,10 @@ function buildAbout() {
       <h1>程尊华（Cheng Zunhua）</h1>
       <div class="about-role">原微软（中国）解决方案技术专家（TSP） · 前埃森哲技术经理 · 独立课程研发与企业内训讲师</div>
       <p>
-        2000 年起深耕企业级 IT 技术与赋能交付，累计授课 <strong>10,000+ 小时</strong>，服务超过 <strong>14,000 名</strong>企业技术骨干与管理者，长期服务银行、证券、保险、电信运营商、能源与制造等行业客户。
+        2000 年起深耕企业级 IT 技术与赋能交付，累计授课 <strong>10,000+ 小时</strong>，服务超过 <strong>14,000 名</strong>技术骨干与管理者，长期覆盖金融、电信、能源与制造等行业客户。
       </p>
       <p>
-        持有微软认证讲师（MCT，2003 至今）、中国区 MCT Regional Lead（2018–2023）、连续 6 年 Microsoft MVP，以及 CKA、AZ-305、AZ-104、DP-600、DP-700、GH-300 等多项工程与云数据认证。近年来专注 <strong>FDE 前沿部署方法论、AI Coding 工程研发、云原生与企业级 AI 落地</strong>。
+        持 MCT（2003 至今）、中国区 MCT Regional Lead（2018–2023）、6 年 Microsoft MVP 及 CKA、AZ-305、DP-600/700、GH-300 等认证。近年专注 <strong>FDE 交付方法论、AI Coding 与企业级 AI 落地</strong>。
       </p>
       <div class="contact-row">
         <span class="contact-chip">微信：<code>flagzun</code> <button type="button" data-copy-text="flagzun">复制</button></span>
@@ -904,8 +904,8 @@ function buildAbout() {
     <div class="split-2" style="margin-bottom:24px">
       <div class="panel">
         <h3>本开源站与主站的关系</h3>
-        <p><strong>本站（fde-playbook.huaqloud.com）</strong>完全开源，聚焦企业 AI 智能体<strong>单项目 7 步交付闭环</strong>，提供可随时下载、可运行、可在线演练的通用方法论范本。</p>
-        <p><strong>主站（fde.huaqloud.com）</strong>展示作者原创研发的 <strong>FDE 完整课程体系、双资产平台飞轮与 2–7 天定制企业内训</strong>，适合需要系统组建 FDE 团队与落地组织级赋能的企业客户。</p>
+        <p><strong>本站（fde-playbook.huaqloud.com）</strong>聚焦单项目 7 步交付闭环，开源提供手册、交互演练与可运行沙盒。</p>
+        <p><strong>主站（fde.huaqloud.com）</strong>展示原创 <strong>FDE 完整课程体系、平台资产飞轮与 2–7 天定制企业内训</strong>，适合需要系统组建团队的企业。</p>
         <div class="tag-list">
           <span class="pill blue">30 天试点陪跑</span>
           <span class="pill blue">用例筛选工作坊</span>
@@ -920,7 +920,7 @@ function buildAbout() {
           <li><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener noreferrer">How Anthropic's engineers turn ideas into AI agents ↗</a></li>
           <li><a href="https://anthropic-partners.skilljar.com/path/claude-fde/delivery-methodology" target="_blank" rel="noopener noreferrer">Delivery Methodology（公开课程页）↗</a></li>
         </ul>
-        <p style="font-size:13.5px"><strong>原创增量</strong>：售后工单贯穿案例、340+ 条埋坑模拟数据、纯标准库双模评测脚本、8 屏交互演练、8 单元实验手册、IT 服务台能力回注与通用 <code>SKILL.md</code> 能力包。</p>
+        <p><strong>原创增量</strong>：售后工单案例与模拟数据、双模评测脚本、8 屏交互演练、实验手册、IT 服务台复用与通用 <code>SKILL.md</code>。</p>
         <div class="tag-list">
           <a class="pill amber" href="${GITHUB_URL}/blob/main/LICENSE-CONTENT" target="_blank" rel="noopener noreferrer">文档与数据：CC BY-NC-SA 4.0 ↗</a>
           <a class="pill green" href="${GITHUB_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">代码与源码：MIT ↗</a>
@@ -930,7 +930,7 @@ function buildAbout() {
 
     <div class="panel">
       <h3>商用授权与联系合作</h3>
-      <p>个人学习、企业内部非营利参考与开源社区二次创作（须署名并保持 CC BY-NC-SA 4.0 相同方式共享）均可自由使用。如需<strong>商业培训授权、定制化企业内训、私有场景沙盒改造或 AI 试点交付陪跑</strong>，请通过微信 <code>flagzun</code> 或邮件 <a href="mailto:fde@huaqloud.com">fde@huaqloud.com</a> 联系。</p>
+      <p>个人学习与非营利分享均可自由使用（须署名并遵循 CC BY-NC-SA 4.0）。如需<strong>商业培训授权、企业内训、沙盒定制或试点陪跑</strong>，欢迎通过微信 <code>flagzun</code> 或邮件 <a href="mailto:fde@huaqloud.com">fde@huaqloud.com</a> 联系。</p>
     </div>
   `;
 

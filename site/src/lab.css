@@ -16,7 +16,7 @@
   letter-spacing: -0.015em;
   color: var(--ink);
 }
-.lab-header p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink2); }
+.lab-header p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink2); text-wrap: pretty; }
 .lab-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .lab-pill {
@@ -149,7 +149,7 @@
   padding: 4px 10px;
   border-radius: 999px;
 }
-.lead { margin: 0 0 14px; font-size: 14.5px; color: var(--ink2); }
+.lead { margin: 0 0 14px; font-size: 14.5px; color: var(--ink2); text-wrap: pretty; }
 
 /* Collapsible details */
 details.fold {
@@ -407,6 +407,7 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); }
   border-left: 3.5px solid var(--blue);
   font-size: 13.8px;
   color: var(--ink);
+  text-wrap: pretty;
 }
 .takeaway.teal { background: var(--teal-bg); border-left-color: var(--teal); }
 
