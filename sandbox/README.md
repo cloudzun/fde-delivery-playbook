@@ -31,6 +31,7 @@ sandbox/
 │   └── offline_drift_30.json              # v2 跑 30 条漂移流（准确率跌破 70% 与成本超 0.10 双重告警）
 ├── agent-skill/                           # 通用 SKILL.md 可复用能力包（兼容 Claude Code / Cursor / Codex 等）
 │   └── fde-ticket-delivery/SKILL.md
+├── output/                                # 实验产物输出目录（原始输入区保持只读零破坏）
 └── scenario-b-it-helpdesk/                # 可选综合演练：能力回注（场景 B 企业内部 IT 服务台工单）
     ├── README.md
     ├── domain_model.yaml                  # 与 domain_model_a.yaml 完全同 Schema

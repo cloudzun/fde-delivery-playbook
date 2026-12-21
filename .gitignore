@@ -9,3 +9,5 @@ Thumbs.db
 .env
 .env.*
 *.log
+sandbox/output/*.md
+sandbox/output/*.json

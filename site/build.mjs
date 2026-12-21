@@ -789,6 +789,7 @@ python3 runner/eval_runner.py scenario-b --mode offline`;
 ├── runner/
 │   ├── eval_runner.py                         # 纯 Python 3 标准库双模评测脚本
 │   └── offline_*.json                         # 5 套预跑离线轨迹包（v0 / v1 / v2 / shadow / drift）
+├── output/                                    # 实验产物输出目录（原始输入区只读零破坏）
 └── scenario-b-it-helpdesk/                    # 场景 B（IT 服务台）能力回注验证包</pre>
     </section>
   `;
