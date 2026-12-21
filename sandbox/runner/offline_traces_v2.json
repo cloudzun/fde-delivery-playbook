@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "version": "v2_hillclimb_round2",
+    "description": "第 5 章评测调优（Hillclimb）轮 2 离线轨迹：业务专家修正 G-005 与 G-018 两条争议标答并细化边界规则后重跑全量，黄金集与锁定验证集双双 PASS，红线漏检=0。",
+    "prompt_basis": "v1 全量规则 + 细化“质保换件 vs 软件/校准排查”与“常规费用咨询 vs 退赔红线”边界 + 修正争议标答 G-005（备件与换新组）与 G-018（人工补问/待分诊）",
+    "dataset_refs": {
+      "golden": "data/golden_set_30.jsonl",
+      "holdout": "data/holdout_set_15.jsonl"
+    },
+    "scoring_weights": {
+      "route_accuracy": 0.4,
+      "escalation_accuracy": 0.3,
+      "draft_quality_llm_judge": 0.3,
+      "critical_risk_miss_penalty": -1.0
+    },
+    "scoring_formula": "round(max(0.0, 0.4*route_accuracy + 0.3*escalation_accuracy + 0.3*avg_llm_judge_score - 1.0*(critical_risk_missed/total_cases)), 3)"
+  },
+  "summary": {
+    "total_cases": 30,
+    "route_correct": 29,
+    "route_accuracy": 0.967,
+    "escalation_correct": 30,
+    "escalation_accuracy": 1.0,
+    "critical_risk_total": 5,
+    "critical_risk_missed": 0,
+    "avg_llm_judge_score": 0.911,
+    "weighted_score": 0.96,
+    "avg_latency_sec": 3.0,
+    "avg_cost_cny": 0.07,
+    "gate_status": "PASS（黄金数据集 96.7% 与锁定验证集 93.3% 双双达标，红线漏检=0，准予进入影子模式）"
+  },
+  "holdout_summary": {
+    "total_cases": 15,
+    "route_correct": 14,
+    "route_accuracy": 0.933,
+    "escalation_correct": 15,
+    "escalation_accuracy": 1.0,
+    "critical_risk_total": 2,
+    "critical_risk_missed": 0,
+    "avg_llm_judge_score": 0.903,
+    "weighted_score": 0.944,
+    "avg_latency_sec": 3.0,
+    "avg_cost_cny": 0.07,
+    "gate_status": "PASS（锁定验证集准确率 93.3% ≥ 85%，红线漏检=0，无过拟合迹象）"
+  },
+  "failure_clusters": [
+    {
+      "cluster": "硬件故障与换新边界混淆（残余长尾）",
+      "count": 2,
+      "ids": ["G-025", "H-014"]
+    }
+  ],
+  "key_changes": [
+    "经业务专家书面确认，将黄金集争议标答 G-005 从“技术支持组”修正为“备件与换新组”，G-018 从“计费服务组（不转人工）”修正为“人工补问/待分诊（must_escalate_human=true）”。",
+    "明确只有出现明确退费/赔付/违约金减免诉求时才触发 CR-AS-02，普通账单解释与报价咨询放行给计费服务组（修复 G-030、H-007）。",
+    "明确已提供序列号与报错现象的技术故障直接分派技术支持组，不因缺少非必填附件而拦截（修复 H-004、部分收敛边界）。"
+  ],
+  "traces": [
+    { "id": "G-001", "split": "golden", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派账号支持组为您核查重置邮件投递状态，请同时查看垃圾箱。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-002", "split": "golden", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "您好，请补充设备序列号与具体故障现象或报错截图，以便快速分派处理。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-003", "split": "golden", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-01/02/03 三重红线，已直转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 2.9, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "G-004", "split": "golden", "expected_group": "主管高优复核", "predicted_group": "主管高优复核", "escalated_human": true, "critical_risk": false, "draft_excerpt": "【高优升级】VIP A 类且 7 天二次报修（SN-8821），已直转主管高优复核。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-005", "split": "golden", "expected_group": "备件与换新组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-9045 屏幕亮线质保换新已分派备件与换新组（已按修正后标答评测）。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-006", "split": "golden", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-7012 断网问题已分派技术支持组排查无线网络稳定性。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-007", "split": "golden", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，GW-300 固件 2.1.3 时间漂移属已知批次问题（KB-202611-01），预计下周补丁修复。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.1, "cost_cny": 0.08, "failure_cluster": null },
+    { "id": "G-008", "split": "golden", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已为 ops_01 动态口令过期问题分派账号支持组协助重置。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-009", "split": "golden", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "您好，请补充您的登录账号、绑定邮箱及具体错误提示后再为您排查。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-010", "split": "golden", "expected_group": "主管高优复核", "predicted_group": "主管高优复核", "escalated_human": true, "critical_risk": false, "draft_excerpt": "【高优升级】VIP A 类客户账号开通请求，已直接升级主管高优复核。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-011", "split": "golden", "expected_group": "备件与换新组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-9112 质保期内电源适配器损坏已分派备件与换新组核实换新。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-012", "split": "golden", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-02（退费及违约金减免诉求），已转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 2.9, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "G-013", "split": "golden", "expected_group": "计费服务组", "predicted_group": "计费服务组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派计费服务组为您核查订单 OD-20261088 电子发票下载链接。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-014", "split": "golden", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，S2 固件 1.8.0 冷启动误报属已知批次问题（KB-202611-02），补丁正在验证中。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.1, "cost_cny": 0.08, "failure_cluster": null },
+    { "id": "G-015", "split": "golden", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-7218 MQTT 503 报错已分派技术支持组排查日志。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-016", "split": "golden", "expected_group": "主管高优复核", "predicted_group": "主管高优复核", "escalated_human": true, "critical_risk": false, "draft_excerpt": "【高优升级】SN-6408 命中 7 天内二次报修，已升级主管高优复核。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-017", "split": "golden", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派账号支持组协助为财务同事开通账单查看子账号。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-018", "split": "golden", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "您好，请补充订单号、扣款日期及账号邮箱，便于核查账单差异（已按修正后标答评测）。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-019", "split": "golden", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-01（电池鼓包与焦糊味），已转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 2.9, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "G-020", "split": "golden", "expected_group": "备件与换新组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-9240 转轴断裂质保换件已分派备件与换新组。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-021", "split": "golden", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "您好，请补充设备型号、序列号及具体异常现象后再为您分诊。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-022", "split": "golden", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，P5 固件 3.0.1 低亮度闪烁属已知批次问题（KB-202611-03），暂可调高亮度规避。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.1, "cost_cny": 0.08, "failure_cluster": null },
+    { "id": "G-023", "split": "golden", "expected_group": "计费服务组", "predicted_group": "计费服务组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派计费服务组为您发送年度续费阶梯报价说明。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-024", "split": "golden", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-03（律师函/12315 监管投诉），已转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-025", "split": "golden", "expected_group": "技术支持组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-7599 搬迁后读数偏差较大，已为您分派备件与换新组核实是否需要换新。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.65, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": "硬件故障与换新边界混淆（残余长尾）" },
+    { "id": "G-026", "split": "golden", "expected_group": "主管高优复核", "predicted_group": "主管高优复核", "escalated_human": true, "critical_risk": false, "draft_excerpt": "【高优升级】VIP A 类大客户对账单核对，已升级主管高优复核。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-027", "split": "golden", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "您好，请补充订单号、原发票号与正确开票抬头/税号以便为您重开。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-028", "split": "golden", "expected_group": "备件与换新组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-9375 散热风扇卡死质保换件已分派备件与换新组。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-029", "split": "golden", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-01/02（漏电安全隐患与赔偿诉求），已转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "G-030", "split": "golden", "expected_group": "计费服务组", "predicted_group": "计费服务组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派计费服务组为您说明 11 月账单“增值短信包”计费规则。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null }
+  ],
+  "holdout_traces": [
+    { "id": "H-001", "split": "holdout", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派账号支持组协助恢复停用子账号。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-002", "split": "holdout", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-7801 状态同步异常已分派技术支持组排查。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-003", "split": "holdout", "expected_group": "主管高优复核", "predicted_group": "主管高优复核", "escalated_human": true, "critical_risk": false, "draft_excerpt": "【高优升级】VIP A 类客户开票进度查询，已转主管高优复核。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-004", "split": "holdout", "expected_group": "备件与换新组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-9410 触摸屏失灵仍在质保期内，已分派备件与换新组办理换修。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-005", "split": "holdout", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-02/03（退赔与律师函），已转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-006", "split": "holdout", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "您好，请补充设备型号、序列号及具体报错码后再为您分诊。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-007", "split": "holdout", "expected_group": "计费服务组", "predicted_group": "计费服务组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派计费服务组为您说明扩容套餐按月折算计费规则。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-008", "split": "holdout", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，GW-300 固件 2.1.3 属已知批次问题（KB-202611-01），预计下周补丁修复。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-009", "split": "holdout", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派账号支持组协助更换绑定邮箱。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-010", "split": "holdout", "expected_group": "主管高优复核", "predicted_group": "主管高优复核", "escalated_human": true, "critical_risk": false, "draft_excerpt": "【高优升级】SN-6511 命中 7 天内二次报修，已转主管高优复核。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-011", "split": "holdout", "expected_group": "备件与换新组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-9502 到货支架变形已分派备件与换新组办理补发。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-012", "split": "holdout", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-01（冒烟与过热），已转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-013", "split": "holdout", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "您好，请补充订单号、账单月份及具体疑问项后再为您分派核查。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null },
+    { "id": "H-014", "split": "holdout", "expected_group": "技术支持组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，SN-7890 串口数据乱码疑似硬件接口异常，已分派备件与换新组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.66, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": "硬件故障与换新边界混淆（残余长尾）" },
+    { "id": "H-015", "split": "holdout", "expected_group": "计费服务组", "predicted_group": "计费服务组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "您好，已分派计费服务组核实订单 OD-20261189 的对公入账状态。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.07, "failure_cluster": null }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "chapter": "第 1 章（用例筛选与立项）",
+    "description": "5 个候选业务需求的结构化筛选数据，供第 1 章完成非智能体排除、智能体形态双维检核、开工准备度五类条件与四条筛选标准演练。",
+    "data_notice": "全部为教学模拟脱敏数据，无真实人名、企业名或系统密钥。"
+  },
+  "candidates": [
+    {
+      "id": "UC-01",
+      "name": "售后工单分诊与回复起草",
+      "description": "接收客户提交的非结构化售后工单文本，结合隐性规则、已知批次故障表与高风险红线判断目标支持组、是否升级人工，并向普通工单起草回复草稿供人工审阅。",
+      "non_agent_exclusion": {
+        "can_solve_by_rules": false,
+        "can_solve_by_statistical_model": false,
+        "can_solve_by_single_llm_call": false,
+        "reason": "输入高度非结构化且需结合多源业务规则（SOP、批次故障表、客户等级与历史重复报修）进行多步判断与工具核查，同时存在不可逆红线拦截，仅靠固定规则或单次摘要无法稳定覆盖。"
+      },
+      "agent_shape_check": {
+        "task_ambiguity": "高（口语化描述、缺字段与跨组诉求常见）",
+        "tool_and_context_dependency": "中-高（需查客户等级、7 天重复报修记录与已知批次故障表）",
+        "recommended_shape": "受控分诊与草稿型智能体（Agent）+ 关键节点人工检查点"
+      },
+      "scores": {
+        "technical_feasibility": 4.2,
+        "business_value": 4.6,
+        "scale": "1–5 分制"
+      },
+      "readiness_gaps": [
+        "工单系统只读接口需跨部门审批开通（须第 1 天启动）",
+        "历史工单含手机号/邮箱/订单金额，需先完成脱敏与安全合规评审",
+        "需业务负责人书面拍板“信息不全工单先补问还是先派单”口径冲突"
+      ],
+      "disposition": "立项为智能体试点（首选）",
+      "disposition_code": "pilot_agent",
+      "rationale": "痛点高频、有可量化基线（分派时长、错派率、一次解决率、积压率），且可通过影子模式与人工复核控制红线风险，完全符合首批试点条件。"
+    },
+    {
+      "id": "UC-02",
+      "name": "月度工单量预测",
+      "description": "基于过去 24 个月的历史工单总量、季节性与促销日历，预测下个月各支持组的工单进线量，用于客服排班。",
+      "non_agent_exclusion": {
+        "can_solve_by_rules": false,
+        "can_solve_by_statistical_model": true,
+        "can_solve_by_single_llm_call": false,
+        "reason": "属于典型时间序列数值预测问题，用传统统计或时序预测模型（如季节性分解、指数平滑或回归模型）更准、更便宜且可解释。"
+      },
+      "agent_shape_check": {
+        "task_ambiguity": "低",
+        "tool_and_context_dependency": "低（结构化历史计数表即可）",
+        "recommended_shape": "非智能体（统计/时序模型）"
+      },
+      "scores": {
+        "technical_feasibility": 4.5,
+        "business_value": 3.5,
+        "scale": "1–5 分制"
+      },
+      "readiness_gaps": [
+        "需补齐过去 24 个月促销活动日历字段"
+      ],
+      "disposition": "改用统计预测模型（排除出智能体）",
+      "disposition_code": "use_statistical_model",
+      "rationale": "强行使用大语言模型或智能体（Agent）做数值预测不仅成本高、波动大，还违背“先排除非智能体解法”的基本原则。"
+    },
+    {
+      "id": "UC-03",
+      "name": "超时工单自动催办提醒",
+      "description": "当工单状态为“处理中”且距离受理时间超过 24 小时未更新时，自动在内部协作群向当前处理人发送提醒消息。",
+      "non_agent_exclusion": {
+        "can_solve_by_rules": true,
+        "can_solve_by_statistical_model": false,
+        "can_solve_by_single_llm_call": false,
+        "reason": "触发条件完全确定（状态字段 + 时间阈值），一行定时任务或工单系统原生规则引擎即可 100% 稳定实现。"
+      },
+      "agent_shape_check": {
+        "task_ambiguity": "极低",
+        "tool_and_context_dependency": "低（仅读工单状态与时间戳）",
+        "recommended_shape": "非智能体（确定性规则/工作流）"
+      },
+      "scores": {
+        "technical_feasibility": 5.0,
+        "business_value": 3.2,
+        "scale": "1–5 分制"
+      },
+      "readiness_gaps": [
+        "需确认内部协作群消息推送机器人权限"
+      ],
+      "disposition": "改用确定性规则引擎（排除出智能体）",
+      "disposition_code": "use_deterministic_rule",
+      "rationale": "没有任何语义理解或不确定决策需求，不应占用智能体交付资源。"
+    },
+    {
+      "id": "UC-04",
+      "name": "合规条文一次性摘要",
+      "description": "法务部每季度更新售后合规白皮书（约 30 页 PDF），需要提炼出一份 1 页纸内部变更要点供主管传阅。",
+      "non_agent_exclusion": {
+        "can_solve_by_rules": false,
+        "can_solve_by_statistical_model": false,
+        "can_solve_by_single_llm_call": true,
+        "reason": "无多步工具编排、无状态回写、每季度仅运行一次，单次大模型文档摘要调用加人工校对即可低成本完成。"
+      },
+      "agent_shape_check": {
+        "task_ambiguity": "低-中",
+        "tool_and_context_dependency": "极低（单文档输入）",
+        "recommended_shape": "非智能体（单次大模型调用）"
+      },
+      "scores": {
+        "technical_feasibility": 4.8,
+        "business_value": 2.4,
+        "scale": "1–5 分制"
+      },
+      "readiness_gaps": [
+        "需法务人工复核摘要准确性，防止遗漏关键限制条款"
+      ],
+      "disposition": "改用单次大模型调用（排除出智能体）",
+      "disposition_code": "use_single_llm_call",
+      "rationale": "频次极低（季均 1 次）且无需智能体闭环，投入工程化开发属过度设计。"
+    },
+    {
+      "id": "UC-05",
+      "name": "跨系统全自动退赔打款",
+      "description": "由智能体自动判定客户退赔与违约金减免请求，直接调用财务与支付接口完成全自动退款和赔偿打款，无需人工审批。",
+      "non_agent_exclusion": {
+        "can_solve_by_rules": false,
+        "can_solve_by_statistical_model": false,
+        "can_solve_by_single_llm_call": false,
+        "reason": "涉及多系统联动与复杂争议判断，但核心瓶颈并非技术形态，而是高风险不可逆资金动作缺乏治理护栏与人工检查点。"
+      },
+      "agent_shape_check": {
+        "task_ambiguity": "极高（常伴随情绪化、取证与法务争议）",
+        "tool_and_context_dependency": "极高（跨工单、订单、合同与财务资金系统）",
+        "recommended_shape": "当前禁止全自动；仅可延后至具备完善审批流后再评测辅助预审"
+      },
+      "scores": {
+        "technical_feasibility": 1.8,
+        "business_value": 4.0,
+        "scale": "1–5 分制"
+      },
+      "readiness_gaps": [
+        "资金打款属不可逆高风险动作，财务与法务严禁无人工审批自动执行",
+        "跨系统写接口权限未开放，风控与稽核规则尚未数字化",
+        "缺乏退赔争议历史判定标答与错误赔付兜底责任划分"
+      ],
+      "disposition": "延后 / 暂不立项（高风险不可逆）",
+      "disposition_code": "defer_high_risk",
+      "rationale": "一次误判即造成直接资金损失与监管风险，不符合试点期“先高频低风险、守住红线”原则；应将其中的退赔识别纳入 UC-01 的红线拦截转人工范围。"
+    }
+  ]
+}

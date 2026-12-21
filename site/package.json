@@ -1,0 +1,14 @@
+{
+  "name": "fde-delivery-playbook-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ./build.mjs",
+    "dev": "node ./build.mjs && npx --yes serve dist -l 4173"
+  },
+  "dependencies": {
+    "marked": "^15.0.0",
+    "mermaid": "^11.4.0"
+  }
+}

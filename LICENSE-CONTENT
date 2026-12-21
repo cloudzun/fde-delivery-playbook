@@ -1,0 +1,45 @@
+# Content License: CC BY-NC-SA 4.0
+
+本仓库中的非代码内容——包括但不限于 `docs/` 下的 7 章交付方法论手册、方法论大纲、
+8 单元实验手册、线下小组讨论引导卡，以及 `sandbox/` 下的示例文档、访谈摘录、
+领域模型配置、模拟工单数据集与离线轨迹数据——采用以下知识共享许可协议发布：
+
+**署名-非商业性使用-相同方式共享 4.0 国际许可协议**
+（Attribution-NonCommercial-ShareAlike 4.0 International, **CC BY-NC-SA 4.0**）
+
+Copyright (c) 2026 程尊华 (Cheng Zunhua) · https://fde.huaqloud.com/
+
+---
+
+## 你可以（You are free to）
+
+- **共享（Share）**：以任何媒介或格式复制、发行本作品。
+- **演绎（Adapt）**：修改、转换或以本作品为基础进行创作。
+
+只要你遵守以下许可条款：
+
+- **署名（Attribution）**：你必须给出适当的署名（标注作者 **程尊华** 与本仓库链接
+  `https://github.com/cloudzun/fde-delivery-playbook`），提供指向本许可协议的链接，
+  并标明是否对原始作品作了修改。
+- **非商业性使用（NonCommercial）**：你不得将本作品用于商业目的（包括但不限于
+  收费课程、付费培训教材、付费电子书或商业咨询模板打包转售）。如需商业授权、
+  企业内训或定制改造，请联系 `fde@huaqloud.com`。
+- **相同方式共享（ShareAlike）**：如果你再混合、转换或者基于本作品进行创作，
+  你必须基于与原先许可协议相同的许可协议分发你贡献的作品。
+
+## 协议全文
+
+- 官方中文摘要：https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+- 官方英文摘要：https://creativecommons.org/licenses/by-nc-sa/4.0/
+- 法律文本：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## 第三方公开参考与非官方声明
+
+本手册的方法论框架基于 Anthropic 公开发表的工程文章《How Anthropic's engineers
+turn ideas into AI agents》与公开课程页《Delivery Methodology》进行独立中文整理，
+并原创设计了售后工单贯穿案例、埋坑模拟数据集、双模评测脚本、8 屏交互演练、
+8 单元实验手册及第二场景（IT 服务台）能力回注方案。本仓库与 Anthropic 无任何
+隶属、合作或官方背书关系。
+
+仓库内的代码部分（`sandbox/runner/eval_runner.py`、`site/` 构建脚本与前端源码）
+采用 MIT 协议发布，详见根目录 `LICENSE`。

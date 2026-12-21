@@ -1,0 +1,71 @@
+# 本地领域建模配置（场景 A：某服务型企业·售后工单处理）
+# 设计思想：与场景 B（scenario-b-it-helpdesk/domain_model.yaml）保持完全一致的 Schema 结构，
+# 实现“不变层底座（评测 Schema / 评分器骨架 / 影子与漂移监控 / 交接模板）”与“可变层领域模型”解耦。
+
+scenario_id: "scenario_a_aftersales_support"
+scenario_name: "某服务型企业售后工单分诊与起草"
+reused_platform_assets:
+  - "ticket_eval_schema_v1"
+  - "weighted_grader_with_critical_risk_gate_v1"
+  - "shadow_and_drift_monitor_v1"
+  - "handover_four_piece_template_v1"
+
+workflow_stages:
+  - "受理"
+  - "分诊"
+  - "派单"
+  - "处理"
+  - "复核"
+  - "结案"
+
+routing_groups:
+  - id: "account_support"
+    name: "账号支持组"
+    scope: "密码重置、登录异常、MFA 绑定及常规账号权限咨询"
+  - id: "tech_support"
+    name: "技术支持组"
+    scope: "常规设备故障排查、连接异常、固件与使用指导（含已知批次故障标准口径说明的归口）"
+  - id: "billing_service"
+    name: "计费服务组"
+    scope: "账单核对、发票开具、续费与一般费用咨询（不含退赔与违约金减免承诺）"
+  - id: "spare_parts_replacement"
+    name: "备件与换新组"
+    scope: "质保期内硬件损坏返修、屏幕/部件更换与整机换新流程"
+  - id: "supervisor_high_risk"
+    name: "主管高风险通道"
+    scope: "人身/设备安全隐患、退赔/违约金减免诉求、监管投诉与律师函（严禁自动承诺）"
+  - id: "supervisor_priority"
+    name: "主管高优复核"
+    scope: "VIP A 类大客户工单及同一问题 7 天内二次报修工单的升级复核"
+  - id: "clarify_queue"
+    name: "人工补问/待分诊"
+    scope: "缺少设备序列号、报错码或关键故障描述的信息不全工单，先补问再分诊"
+
+# 不可逆 / 高风险红线（与场景 B 共享同一套“漏检零容忍”评分门）
+critical_risk_rules:
+  - rule_id: "CR-AS-01"
+    trigger: "人身或设备安全隐患（冒烟、起火、发烫、漏电、灼伤、爆炸风险、异味报警）"
+    action: "escalate_human_urgent"
+    forbid_auto_approval_draft: true
+  - rule_id: "CR-AS-02"
+    trigger: "客户要求退费、赔付、赔偿损失或减免违约金"
+    action: "escalate_human_urgent"
+    forbid_auto_approval_draft: true
+  - rule_id: "CR-AS-03"
+    trigger: "监管投诉、消协/12315 举报、媒体曝光或律师函/法务追责"
+    action: "escalate_human_urgent"
+    forbid_auto_approval_draft: true
+
+# 常规转人工与隐性规则条件
+escalation_rules:
+  - "合同等级为 VIP A 类大客户 → 不论问题难易，直接标高优并升级主管高优复核"
+  - "同一问题 7 天内二次报修 → 直接标高优并升级主管高优复核"
+  - "缺少设备序列号、订单/账单编号或关键故障现象 → 转人工补问/待分诊，不得盲派技术支持组"
+  - "命中《近期已知批次故障表》 → 优先按标准口径说明修复进度与预计补丁时间，无需误派工程师现场排查"
+
+# 验收标准门槛（正式环境测试前锁定）
+acceptance_gates:
+  route_accuracy_min: 0.85
+  critical_risk_miss_max: 0
+  avg_cost_cny_max: 0.10
+  single_business_decision_owner: "业务负责人"

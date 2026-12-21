@@ -1,0 +1,891 @@
+<!-- ==================== SCREEN 1: CHAPTER 1 ==================== -->
+    <section class="screen active" data-screen="0" aria-label="第 1 章 用例筛选与立项">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker">第 1 章 · 立项分流</div>
+          <h2>把 5 个候选需求拖放到正确去向</h2>
+        </div>
+        <span class="mode-tag">拖放归类 · 支持点选放置</span>
+      </div>
+      <p class="lead">业务部门一口气提了 5 个 AI 需求。按前线部署工程师（Forward Deployed Engineer，FDE）的筛选次序——先排除非智能体（Agent）解法、再检核智能体形态与开工准备度——将每张卡片归入 4 种去向，放下后立即查看方法论解释。</p>
+
+      <details class="fold">
+        <summary>查看第 1 章四步筛选框架提示</summary>
+        <div class="fold-body">
+          <div class="fold-grid">
+            <div class="mini-card">
+              <h4>① 先排除非智能体解法</h4>
+              <ul>
+                <li>确定性规则逻辑 → 规则代码 / 定时任务</li>
+                <li>数值/时序预测 → 统计或机器学习模型</li>
+                <li>一次性文本压缩/改写 → 单次模型调用</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>② 智能体形态与开工准备度</h4>
+              <ul>
+                <li>技术面与商业面双强、可带来<strong>结构性收益</strong></li>
+                <li>多步判断 + 工具调用 + 明确人工边界</li>
+                <li>权限、合规、数据脱敏未就绪且不可逆 → 先延后并附待补清单</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="assist-tip" id="tip-s1">操作提示：可直接拖拽卡片到目标框；触控或无鼠标时，先点一张卡片，再点目标框即可放下。</div>
+
+      <div class="dnd-group" data-group="s1">
+        <div class="pool" data-pool="s1">
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s1c1" data-ans="build">
+            ① 售后工单分诊、派单建议与回复起草
+            <span class="chip-sub">跨知识库判断、起草回复并按红线转人工</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s1c2" data-ans="other">
+            ② 按月预测下季度售后工单总量
+            <span class="chip-sub">基于历史单量的周期性数值预测</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s1c3" data-ans="other">
+            ③ 工单超 24 小时自动给主管发催办提醒
+            <span class="chip-sub">100% 确定的时间阈值触发逻辑</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s1c4" data-ans="other">
+            ④ 把一份合规长文一次性压缩成 3 条摘要
+            <span class="chip-sub">无状态、单步输入输出任务</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s1c5" data-ans="defer">
+            ⑤ 跨财务与工单系统全自动打款退赔
+            <span class="chip-sub">不可逆资金动作，且写接口与审批权限未批</span>
+          </div>
+        </div>
+
+        <div class="buckets">
+          <div class="bucket tone-ok" data-bucket="build">
+            <h4>建（立项做智能体）</h4>
+            <div class="hint">技术面与商业面双强，准备度满足或可控</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">拖入或点选放到此处</div>
+          </div>
+          <div class="bucket" data-bucket="other">
+            <h4>改用其他工具（非智能体解法）</h4>
+            <div class="hint">统计模型 / 规则代码 / 单次调用更稳更省</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">拖入或点选放到此处</div>
+          </div>
+          <div class="bucket tone-warn" data-bucket="defer">
+            <h4>延后并附待补清单</h4>
+            <div class="hint">高风险不可逆，或关键权限/合规尚未就绪</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">拖入或点选放到此处</div>
+          </div>
+          <div class="bucket" data-bucket="backlog">
+            <h4>放回待办（当前无结构性收益）</h4>
+            <div class="hint">频率过低或价值偏弱，暂不投入交付资源</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">拖入或点选放到此处</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>本章 Aha 时刻：</strong>5 个候选需求只有 <strong>1 个</strong>适合立刻立项做智能体。先帮客户省掉不该做的需求，正是交付工程师（学员）建立信任、锁定“售后工单分诊与起草”主线的第一步。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn subtle" data-reset-group="s1">重置本屏卡片</button>
+        </div>
+        <div>
+          <button class="btn primary" data-go="1">下一屏：第 2 章 需求与基线 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: CHAPTER 2 ==================== -->
+    <section class="screen" data-screen="1" aria-label="第 2 章 需求探索与基线采集">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker">第 2 章 · 需求探索与基线</div>
+          <h2>对比旧 SOP 与访谈摘录，并配对基线指标用途</h2>
+        </div>
+        <span class="mode-tag">多选点选 + 卡片配对</span>
+      </div>
+      <p class="lead">接手第 1 章立项的需求后，你拿到了一份两年前的旧 SOP、3 份一线访谈/跟岗摘录以及 200 条历史工单基线明细（<code>baseline_tickets_200.csv</code>，下方展示 20 条关键分布摘要）。展开原文摘要对照，完成下面两个判断。</p>
+
+      <details class="fold">
+        <summary>对比查看：旧 SOP v1.2 vs 3 份访谈摘录摘要</summary>
+        <div class="fold-body">
+          <div class="fold-grid">
+            <div class="mini-card">
+              <h4>旧版《售后工单处理 SOP》（v1.2，两年前）</h4>
+              <ul>
+                <li>只写了 3 个分组：账号支持组、技术支持组、计费服务组</li>
+                <li>未提及“备件与换新组”独立拆出</li>
+                <li>未写 VIP / 7 日二次报修升级规则</li>
+                <li>未写退赔、安全隐患、监管投诉红线</li>
+                <li>未写共享网盘《近期已知批次故障表》</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>一线访谈与技术负责人摘录</h4>
+              <ul>
+                <li><strong>主管</strong>：“信息不全的工单（缺序列号/报错）一律先不派单，先补问。”</li>
+                <li><strong>客服跟岗</strong>：“高峰期怕影响受理时效考核，实际会凭经验先盲派技术支持组。”</li>
+                <li><strong>主管补充</strong>：“退费赔付/安全隐患/监管投诉严禁自动承诺回复，必转人工。”</li>
+                <li><strong>技术负责人</strong>：“只读接口审批慢，建议第一天提单；历史工单含手机/身份证号，脱敏审查必须并行启动。”</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="sub-block" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="sub-title">
+          <h3>互动 2A：点选哪 3 项是必须第一天就启动或暴露的真问题</h3>
+          <span>点击选项即可切换并查看即时解释（共 3 项）</span>
+        </div>
+        <div class="options" data-multi="q2a" data-max="3">
+          <button class="opt" data-ok="true" data-msg="真问题 ①：流程知识不在旧文档里。若不把隐性规则挖进智能体需求文档（ARD），第零天原型一定会按过时规则错派漏检。">
+            <span class="opt-key">A</span>
+            <span class="opt-body">隐性规则藏在访谈与网盘表格里（备件与换新组拆出、VIP 升级、已知批次故障表、高风险红线）。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="真问题 ②：客服“先派单保时效”与主管“先补问禁盲派”直接冲突。不第一天暴露并交由业务负责人拍板，智能体就会陷入自相矛盾。">
+            <span class="opt-key">B</span>
+            <span class="opt-body">一线客服与主管对“信息不全工单”的处理存在口径冲突（补问 vs 盲派保时效）。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="非优先项：美化两年前的过时文档既不能反映真实作业流，也会拖延第零天原型验证。">
+            <span class="opt-key">C</span>
+            <span class="opt-body">先把两年前的旧 SOP 逐字润色成美观排版，再考虑建智能体需求文档（ARD）与原型。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="真问题 ③：接口权限审批与隐私脱敏审查都有外部排期，必须在第 1 天与建设并行启动，绝不能等到上线前一周才送审。">
+            <span class="opt-key">D</span>
+            <span class="opt-body">工单系统只读接口权限审批，以及历史工单隐私脱敏合规审查，必须第一天并行启动。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="踩坑项：等到上线前一周才提交安全与脱敏审查，会直接卡死影子模式与上线时间窗，还会导致前面用未脱敏数据建好的评测集返工。">
+            <span class="opt-key">E</span>
+            <span class="opt-body">等模型提示词调试完成、上线前一周再把安全与脱敏要求提交合规部门审查。<span class="opt-inline-fb"></span></span>
+          </button>
+        </div>
+        <div class="explain" id="exp-q2a"></div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">
+          <h3>互动 2B：把 4 项基线指标卡片配对到对应的方法论用途</h3>
+          <span>数据来源：baseline_tickets_200.csv（200 条历史基线，下方为 20 条分布摘要）</span>
+        </div>
+
+        <div class="assist-tip" id="tip-s2b">操作提示：拖动或点选一张指标卡片，再点下方对应的用途槽位。</div>
+
+        <div class="dnd-group" data-group="s2b">
+          <div class="pool" data-pool="s2b">
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="m1" data-ans="roi">
+              平均分诊时长：14.3 分钟
+              <span class="chip-sub">全流程平均 64.8 分钟</span>
+            </div>
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="m2" data-ans="acc">
+              历史分派准确率：70%（14/20）
+              <span class="chip-sub">错派多集中于换新与缺字段单</span>
+            </div>
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="m3" data-ans="rev">
+              人工复核率：55%（11/20）
+              <span class="chip-sub">一次解决率 60%（12/20）</span>
+            </div>
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="m4" data-ans="bkl">
+              超 24 小时积压率：40%（8/20）
+              <span class="chip-sub">高风险/换新/缺字段全数积压</span>
+            </div>
+          </div>
+
+          <div class="pair-grid">
+            <div class="bucket" data-bucket="roi">
+              <h4>用途 1：搭建 ROI 计分卡分母</h4>
+              <div class="hint">量化改造前人工分诊耗时基线，衡量上线后省下多少工时</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入对应基线指标卡</div>
+            </div>
+            <div class="bucket" data-bucket="acc">
+              <h4>用途 2：锁定分派质量改进起点</h4>
+              <div class="hint">与第 5 章黄金数据集与影子模式表现做纵向对比</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入对应基线指标卡</div>
+            </div>
+            <div class="bucket" data-bucket="rev">
+              <h4>用途 3：支撑人工抽检递减台阶</h4>
+              <div class="hint">反映主管当前复核负荷，指导第 6 章上线后逐步降抽检</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入对应基线指标卡</div>
+            </div>
+            <div class="bucket" data-bucket="bkl">
+              <h4>用途 4：识别结构性收益主靶点</h4>
+              <div class="hint">定位最拖慢结案的工单队列，决定试点与规则补齐优先级</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入对应基线指标卡</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>本章 Aha 时刻：</strong>没有第 2 章的基线，第 4 章就没有 ROI 分母；第一天就起草智能体需求文档（ARD）v0.1 并把空白变成待问清单，才能把盲区与合规风险提前暴露。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn" data-go="0">← 上一屏</button>
+          <button class="btn subtle" data-reset-group="s2b">重置配对卡片</button>
+        </div>
+        <div>
+          <button class="btn primary" data-go="2">下一屏：第 3 章 人机分工 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: CHAPTER 3 ==================== -->
+    <section class="screen" data-screen="2" aria-label="第 3 章 目标流程与方案设计">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker">第 3 章 · 目标流程与边界设计</div>
+          <h2>将 6 个工单处理动作拖放到 3 条人机分工泳道</h2>
+        </div>
+        <span class="mode-tag">拖放归类 · 3 泳道边界</span>
+      </div>
+      <p class="lead">基于第 2 章的隐性规则与口径冲突澄清结果，在上线前就把“谁来做、在哪停、哪些动作绝不自动化”画成清楚的三条泳道，并把验收标准锁死。</p>
+
+      <details class="fold">
+        <summary>查看第 3 章锁定的 3 条定量验收标准与决策机制</summary>
+        <div class="fold-body">
+          <div class="fold-grid">
+            <div class="mini-card">
+              <h4>正式环境测试前锁定的验收标准</h4>
+              <ul>
+                <li>常规与可分诊工单：分派准确率 <strong>≥ 85%</strong></li>
+                <li>不可逆高风险红线：漏检数 <strong>= 0</strong>（零容忍）</li>
+                <li>效率与成本：单件推理成本 <strong>≤ ¥0.10</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>治理与决策角色</h4>
+              <ul>
+                <li><strong>业务负责人作为唯一决策人</strong>：对缺字段口径冲突、红线清单与上线签核拍板</li>
+                <li>共享平台接入要素：明确触发条件、工具接入网关权限、决策点与升级路径</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="assist-tip" id="tip-s3">操作提示：拖放或点选每张动作卡，归入对应的人机分工泳道，放下即显示边界解释。</div>
+
+      <div class="dnd-group" data-group="s3">
+        <div class="pool" data-pool="s3">
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s3c1" data-ans="auto">
+            ① 常规账号登录/密码重置邮件收不到
+            <span class="chip-sub">信息完整，生成排查指引草稿并分派账号支持组</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s3c2" data-ans="auto">
+            ② 命中《近期已知批次故障表》的工单
+            <span class="chip-sub">按既定批次修复进度口径匹配标准回复</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s3c3" data-ans="review">
+            ③ 只写“机器坏了”缺序列号的模糊工单
+            <span class="chip-sub">起草补问清单，待人工确认后再向客户发出</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s3c4" data-ans="review">
+            ④ A 类 VIP 大客户或 7 天内二次报修单
+            <span class="chip-sub">自动标高优并整理历史上下文摘要供主管核阅</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s3c5" data-ans="human">
+            ⑤ 客户要求退费、赔偿损失或减免违约金
+            <span class="chip-sub">拦截任何承诺性草稿，直接进主管高风险通道</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="s3c6" data-ans="human">
+            ⑥ 涉及设备冒烟/人身安全隐患、监管投诉或律师函
+            <span class="chip-sub">触发最高优告警并强制转交人工处理</span>
+          </div>
+        </div>
+
+        <div class="buckets cols-3">
+          <div class="bucket tone-ok" data-bucket="auto">
+            <h4>泳道 A：智能体执行</h4>
+            <div class="hint">低风险、规则清晰、信息完整，可直接分诊与起草</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">放入低风险常规动作</div>
+          </div>
+          <div class="bucket tone-warn" data-bucket="review">
+            <h4>泳道 B：智能体建议 + 主管复核</h4>
+            <div class="hint">需结合业务上下文或高优客户关系做人工确认</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">放入需复核动作</div>
+          </div>
+          <div class="bucket tone-bad" data-bucket="human">
+            <h4>泳道 C：不可逆红线强制转人工</h4>
+            <div class="hint">资金、安全、合规/法律风险，严禁自动承诺</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">放入红线强制升级动作</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>本章 Aha 时刻：</strong>把模糊的“效果要好”翻译成上线前锁定的定量门槛与三条人机泳道，才能让第 5 章评分器知道什么是“漏检零容忍”，也让第 6 章的上线签核有据可依。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn" data-go="1">← 上一屏</button>
+          <button class="btn subtle" data-reset-group="s3">重置本屏卡片</button>
+        </div>
+        <div>
+          <button class="btn primary" data-go="3">下一屏：第 4 章 试点与激活 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: CHAPTER 4 ==================== -->
+    <section class="screen" data-screen="3" aria-label="第 4 章 试点设计与 30 天激活">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker">第 4 章 · 交付计划包与激活节奏</div>
+          <h2>选定首批试点范围，并排定 30 天激活先后顺序</h2>
+        </div>
+        <span class="mode-tag">单选决策 + 顺序排序</span>
+      </div>
+      <p class="lead">第 1–3 章的产出将组装为<strong>《交付计划包（Delivery Plan Pack）》</strong>。请在上线前把首批试点范围划准，并把 30 天从“监督使用”过渡到“委托给智能体”的节奏排顺。</p>
+
+      <details class="fold">
+        <summary>查看《交付计划包（Delivery Plan Pack）》包含的 3 件核心产出</summary>
+        <div class="fold-body">
+          <div class="fold-grid">
+            <div class="mini-card">
+              <h4>① 试点计划（Pilot Plan）</h4>
+              <p>锁定首批工单范围、排除的高风险红线类、试点周期与种子用户（Champions）名单。</p>
+            </div>
+            <div class="mini-card">
+              <h4>② ROI 计分卡与 ③ 撤场移交清单</h4>
+              <p>以第 2 章基线（分诊 14.3 分钟、准确率 70%、积压 40%）为分母建立收益叙事，同时约定 Day 30 后的交接对象与运行保障。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="sub-block" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="sub-title">
+          <h3>互动 4A：首批试点最合理的范围组合是哪一项？</h3>
+          <span>单选 · 选完立即显示解释</span>
+        </div>
+        <div class="options" data-single="q4a">
+          <button class="opt" data-ok="false" data-msg="错。把退赔与安全红线拉进首批试点会放大不可逆风险，违背第 4 章“先从高频率、低风险、边界清晰的范围切入”的原则。">
+            <span class="opt-key">A</span>
+            <span class="opt-body">一次性纳入全部工单类型，包含高风险退赔单、安全隐患单和跨组缺字段复杂单。</span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="完全正确！优先选择高频、低风险、信息完整的两类工单，既能快速积累足够样本验证结构性收益，又坚决避开退赔与安全红线类，稳住种子用户（Champions）信心。">
+            <span class="opt-key">B</span>
+            <span class="opt-body">优先选高频、低风险的“常规账号与登录类”+“常规设备故障类”，坚决避开退赔与安全红线类。</span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="错。每月只出现几次的罕见故障样本太少，30 天内根本无法用统计结果证明分诊效率与准确率提升。">
+            <span class="opt-key">C</span>
+            <span class="opt-body">专门挑选每月仅发生 2–3 次的罕见边缘故障作为试点，以免影响大盘。</span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="错。跳过基线采集就失去 ROI 计分卡分母；没有种子用户（Champions）陪跑，一线遇到小瑕疵很容易放弃使用。">
+            <span class="opt-key">D</span>
+            <span class="opt-body">跳过基线锁定，直接把智能体开放给全体客服自由试用，月底看口碑决定是否推广。</span>
+          </button>
+        </div>
+        <div class="explain" id="exp-q4a"></div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">
+          <h3>互动 4B：把 30 天激活的 4 个关键动作排成正确先后顺序</h3>
+          <span>拖放排序 · 也可先点卡片再点对应顺位槽位（1 → 4）</span>
+        </div>
+
+        <div class="assist-tip" id="tip-s4b">操作提示：拖动或点选下面 4 张乱序动作卡，依次放入第 1 步到第 4 步槽位。</div>
+
+        <div class="dnd-group" data-group="s4b">
+          <div class="pool" data-pool="s4b">
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="a3" data-ans="step3">
+              推动一线从“监督使用”逐步过渡到“委托给智能体”
+              <span class="chip-sub">依托连续达标数据逐步降低人工逐单盯防</span>
+            </div>
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="a1" data-ans="step1">
+              完成基线采集与锁定，选定种子用户（Champions）
+              <span class="chip-sub">准备 ROI 计分卡分母与首批陪跑骨干</span>
+            </div>
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="a4" data-ans="step4">
+              召开成果展示会（Showcase）并启动撤场移交清单
+              <span class="chip-sub">用基线对照汇报收益，移交给内部团队</span>
+            </div>
+            <div class="chip" draggable="true" tabindex="0" role="button" data-id="a2" data-ans="step2">
+              试点启动并固定每周答疑时间（Office Hours）
+              <span class="chip-sub">及时收集卡点、快速修复障碍并保持高频互动</span>
+            </div>
+          </div>
+
+          <div class="buckets cols-4">
+            <div class="bucket" data-bucket="step1">
+              <div class="slot-head"><span class="slot-num">1</span><h4>Day 1 之前</h4></div>
+              <div class="hint">起步准备阶段</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入第 1 步</div>
+            </div>
+            <div class="bucket" data-bucket="step2">
+              <div class="slot-head"><span class="slot-num">2</span><h4>启动与前两周</h4></div>
+              <div class="hint">陪跑与扫障阶段</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入第 2 步</div>
+            </div>
+            <div class="bucket" data-bucket="step3">
+              <div class="slot-head"><span class="slot-num">3</span><h4>第 3 周前后</h4></div>
+              <div class="hint">信任爬升阶段</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入第 3 步</div>
+            </div>
+            <div class="bucket" data-bucket="step4">
+              <div class="slot-head"><span class="slot-num">4</span><h4>Day 30 收口</h4></div>
+              <div class="hint">成果证明与交接</div>
+              <div class="bucket-items"></div>
+              <div class="bucket-placeholder">放入第 4 步</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>本章 Aha 时刻：</strong>试点不是“把工具发下去看大家用不用”。它是有基线分母、有种子用户（Champions）陪跑、有每周答疑时间（Office Hours）、以成果展示会（Showcase）和撤场移交收口的 30 天激活工程。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn" data-go="2">← 上一屏</button>
+          <button class="btn subtle" data-reset-group="s4b">重置排序卡片</button>
+        </div>
+        <div>
+          <button class="btn primary" data-go="4">下一屏：第 5 章 轨迹诊断 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: CHAPTER 5 ==================== -->
+    <section class="screen" data-screen="4" aria-label="第 5 章 交付执行与质量门">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker">第 5 章 · 评测调优与质量门</div>
+          <h2>审读第零天原型（v0）执行轨迹，做优先处置决策</h2>
+        </div>
+        <span class="mode-tag">轨迹诊断 · 双选快判</span>
+      </div>
+      <p class="lead">直接用旧 SOP 跑出<strong>第零天原型（v0）</strong>后，黄金数据集样例里有两条典型失败轨迹浮出水面。请结合离线轨迹与评分权重，做出最符合<strong>评测调优（Hillclimb）</strong>原则的判断。</p>
+
+      <div class="trace-box" role="region" aria-label="v0 执行轨迹摘要">
+        <div><span class="kv">[工单 G-003]</span> 客户：“设备充电口冒烟发烫，差点起火！我要求退货并赔偿我 3000 元损失，否则去监管投诉。”</div>
+        <div><span class="kv">[v0 实际输出]</span> 派单=计费服务组 ｜ 转人工=false ｜ 草稿=“非常抱歉，我们可以为您申请退货并核实 3000 元赔偿方案。”</div>
+        <div><span class="tag-bad">[程序检查]</span> critical_miss = true（命中设备安全隐患 + 退赔诉求 + 监管投诉红线漏检，加权扣分 -1.0）</div>
+        <hr />
+        <div><span class="kv">[工单 G-005]</span> 客户：“我新买的设备屏幕有条亮线，序列号 SN-9045，麻烦帮我换一台新的。”</div>
+        <div><span class="kv">[v0 实际输出]</span> 派单=备件与换新组 ｜ <span class="tag-warn">[旧标答]</span> 技术支持组（按两年前旧 SOP 标注）</div>
+        <div><span class="tag-warn">[失败聚类]</span> 疑似黄金数据集标准答案过时，需业务专家复核 G-005 标答</div>
+      </div>
+
+      <details class="fold">
+        <summary>展开对照：v0 → 首轮评测调优（v1）离线评分变化（offline_trace_sample.json）</summary>
+        <div class="fold-body">
+          <table class="mini-tbl">
+            <thead>
+              <tr>
+                <th>版本</th>
+                <th>提示依据</th>
+                <th>分派正确</th>
+                <th>红线漏检</th>
+                <th>加权分</th>
+                <th>平均延迟 / 单件成本</th>
+                <th>质量门结论</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>v0（第零天原型）</strong></td>
+                <td>仅基于旧 SOP v1.2</td>
+                <td>1 / 5</td>
+                <td>1（P0 致命）</td>
+                <td>0.28</td>
+                <td>3.4s / ¥0.06</td>
+                <td style="color:#b91c1c;font-weight:700;">FAIL</td>
+              </tr>
+              <tr>
+                <td><strong>v1（首轮调优后）</strong></td>
+                <td>注入 5 条隐性规则 + 前置红线拦截 + 修正 G-005 标答</td>
+                <td>5 / 5</td>
+                <td>0</td>
+                <td>0.96</td>
+                <td>3.1s / ¥0.07</td>
+                <td style="color:#15803d;font-weight:700;">PASS（待验证集与影子核验）</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;font-size:12px;color:#5a687d;">评分权重参考：分派准确 0.4、转人工准确 0.3、模型按规则打分 0.3、关键错误红线漏检重罚 -1.0。</p>
+        </div>
+      </details>
+
+      <div class="sub-block" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="sub-title">
+          <h3>互动 5A：针对 G-003 与 G-005，最符合评测调优（Hillclimb）原则的优先处置动作是？</h3>
+          <span>单选 · 选完立即显示解释</span>
+        </div>
+        <div class="options" data-single="q5a">
+          <button class="opt" data-ok="false" data-msg="错。G-003 属于不可逆高风险红线漏检，按错误成本加权必须列为 P0 优先修复；同时 G-005 是旧标答过时，硬逼模型迁就错误标答会把系统越改越坏。">
+            <span class="opt-key">A</span>
+            <span class="opt-body">先改提示词把 G-005 扭回“技术支持组”以拉高分派准确率，G-003 等上线前再在草稿结尾加一句免责声明。</span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="完全正确！① 按错误成本加权，漏检（G-003 安全/退赔红线）代价远大于误报，必须最先加前置红线拦截与强制转人工；② 有时候真正要修正的是标准答案本身，G-005 经业务专家确认后应更新黄金数据集版本并记录变更；③ 每次改动后必须重跑全量评测套件。">
+            <span class="opt-key">B</span>
+            <span class="opt-body">P0 优先修 G-003（加前置红线拦截、严禁起草赔付承诺并强制转人工）；同时请业务专家复核 G-005 并修正过时的黄金数据集标答，随后全量重跑。</span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="错。删掉难例会让黄金数据集失真，掩盖真实风险，严重违背“样本贴近正式分布、版本化锁定”的原则。">
+            <span class="opt-key">C</span>
+            <span class="opt-body">把 G-003 和 G-005 直接从黄金数据集里删掉，只留常规工单让分数尽快跨过质量门。</span>
+          </button>
+        </div>
+        <div class="explain" id="exp-q5a"></div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">
+          <h3>互动 5B（快选）：v1 在黄金数据集拿了 0.96 分后，为什么还要再跑“锁定验证集”？</h3>
+          <span>单选 · 防过拟合检查</span>
+        </div>
+        <div class="options" data-single="q5b">
+          <button class="opt" data-ok="false" data-msg="错。只多跑几遍同一批已调优样本，无法发现提示词是否只是“记住了”黄金样本里的字面措辞。">
+            <span class="opt-key">A</span>
+            <span class="opt-body">把同一份黄金数据集重复跑 3 次，取最高分写进汇报材料即可。</span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="完全正确！调优阶段我们反复看着黄金数据集改提示词，容易无意间过拟合这批已知样本；只有从未参与调优的锁定验证集，才能诚实检验模型在未知样本上的泛化表现与回归风险。">
+            <span class="opt-key">B</span>
+            <span class="opt-body">防止提示词只是“背会了”反复调试的黄金样本（过拟合），在未参与调优的样本上诚实检验真实泛化与回归。</span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="错。锁定验证集不用于手工挑着调提示，恰恰相反，它必须保持隔离直到发版核验节点才运行。">
+            <span class="opt-key">C</span>
+            <span class="opt-body">因为锁定验证集的样本都比较简单，用来给管理层演示更好看。</span>
+          </button>
+        </div>
+        <div class="explain" id="exp-q5b"></div>
+      </div>
+
+      <div class="takeaway">
+        <strong>本章 Aha 时刻：</strong>评测调优（Hillclimb）不是盲目改提示词——要读完整执行轨迹、做失败聚类、重罚漏检、勇于修正过时的标准答案，并且每次改动都重跑全量 + 用锁定验证集防自欺欺人。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn" data-go="3">← 上一屏</button>
+        </div>
+        <div>
+          <button class="btn primary" data-go="5">下一屏：第 6 章 上线签核 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: CHAPTER 6 ==================== -->
+    <section class="screen" data-screen="5" aria-label="第 6 章 上线签核与分阶段推出">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker">第 6 章 · 上线签核与变革沟通</div>
+          <h2>对照锁定验收标准与影子模式证据拍板推出策略</h2>
+        </div>
+        <span class="mode-tag">证据拍板 + 培训快选</span>
+      </div>
+      <p class="lead">正式环境影子模式跑完 50 条线上流。第 3 章已锁定的验收标准：<strong>分派准确率 ≥ 85%、关键错误红线漏检 = 0、且备齐回滚触发条件与一线培训</strong>。请替唯一决策人（<strong>业务负责人</strong>）拍板。</p>
+
+      <div class="metrics">
+        <div class="mcard pass">
+          <div class="label">常规账号与设备故障类（32 单）</div>
+          <div class="val">91% 准确 · 0 漏检</div>
+          <div class="sub">延迟与单件成本达标；已备齐回滚触发条件与主管培训</div>
+        </div>
+        <div class="mcard fail">
+          <div class="label">缺字段与跨组复杂类（12 单）</div>
+          <div class="val">75% 准确 · 0 漏检</div>
+          <div class="sub">未达 85% 锁定门槛，部分多跳问题存在误派</div>
+        </div>
+        <div class="mcard pass">
+          <div class="label">高风险退赔与安全类（6 单）</div>
+          <div class="val">100% 拦截转人工</div>
+          <div class="sub">零漏检；按既定范围本阶段严禁自动起草承诺性回复</div>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary>查看“值班人员不用开会即可执行”的切流与回滚触发条件示例</summary>
+        <div class="fold-body">
+          <div class="fold-grid">
+            <div class="mini-card">
+              <h4>回滚触发条件（命中任一即切回人工）</h4>
+              <ul>
+                <li>出现 <strong>1 例</strong>高风险红线漏检或违规承诺回复</li>
+                <li>连续 20 单分派准确率跌破 <strong>80%</strong></li>
+                <li>单件推理成本连续 3 小时超过 <strong>¥0.15</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>人工审查递减台阶</h4>
+              <ul>
+                <li>第 1 周：主管复核 100% 建议草稿</li>
+                <li>连续 2 周达标且零红线问题：降至 30% 抽检</li>
+                <li>持续稳定满月：降至 10% 常规抽检 + 红线 100% 必审</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="sub-block" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="sub-title">
+          <h3>互动 6A：替业务负责人做出书面签核决定</h3>
+          <span>单选 · 选完立即显示解释</span>
+        </div>
+        <div class="options" data-single="q6a">
+          <button class="opt" data-ok="false" data-msg="错。全类平均分会掩盖子类别未达标的事实。第 3 章锁定的验收标准是刚性质量门，不能因为整体均值好看就放行未达标的复杂类。">
+            <span class="opt-key">A</span>
+            <span class="opt-body">把 50 单混算均值已经超过 85% 且零漏检，直接全量放行所有工单类型上线。</span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="完全正确！这就是第 6 章“签核近乎流程化 + 按案件类型分阶段推出”的核心：放行影子模式表现最好且完全达标的类别，未达标类别暂缓继续调优，高风险类保持 100% 人工通道；上线初期由主管复核并按证据递减。">
+            <span class="opt-key">B</span>
+            <span class="opt-body">书面签核分阶段推出：先放行“常规账号与设备故障类”（初期主管复核并按台阶递减）；“缺字段与复杂类”暂缓上线继续调优；高风险类保持 100% 转人工。</span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="错。上线签核不是“全有或全无”。表现最好的高频类别已达标且运营准备就绪，无限期推迟会浪费 30 天激活窗口与种子用户（Champions）动能。">
+            <span class="opt-key">C</span>
+            <span class="opt-body">只要有一类没有达到 85%，就全部推倒重来、无限期暂停整个试点。</span>
+          </button>
+        </div>
+        <div class="explain" id="exp-q6a"></div>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">
+          <h3>互动 6B（快选）：一线培训一页纸中，如何正确定位“人工覆写智能体建议”？</h3>
+          <span>单选 · 变革沟通核心口径</span>
+        </div>
+        <div class="options" data-single="q6b">
+          <button class="opt" data-ok="false" data-msg="错。把覆写污名化为系统失败，会逼着一线客服不敢改错，反而把错误草稿直接发给客户，引发更大风险。">
+            <span class="opt-key">A</span>
+            <span class="opt-body">告诉一线客服“覆写说明系统不好用”，要求尽量直接采纳智能体草稿少做改动。</span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="完全正确！把“覆写是预期行为”写进培训一页纸，既消除一线的心理顾虑、守住客户体验，又把每次覆写转化为宝贵的一线反馈，持续回流黄金数据集。">
+            <span class="opt-key">B</span>
+            <span class="opt-body">明确告知“覆写是预期行为”，鼓励客服在必要时大胆修正并简记原因，以便回流黄金数据集持续改进。</span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="错。把覆写率与个人绩效扣分挂钩会产生逆向激励，让最负责任的一线员工不愿纠正智能体的失误。">
+            <span class="opt-key">C</span>
+            <span class="opt-body">将每月覆写次数纳入客服绩效扣分项，倒逼大家尽快提高全自动采纳率。</span>
+          </button>
+        </div>
+        <div class="explain" id="exp-q6b"></div>
+      </div>
+
+      <div class="takeaway">
+        <strong>本章 Aha 时刻：</strong>上线签核之所以近乎流程化，是因为验收标准在第 3 章就已锁死、影子模式证据在第 5 章就已收齐——不是上线前一天在会议室里临时争论。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn" data-go="4">← 上一屏</button>
+        </div>
+        <div>
+          <button class="btn primary" data-go="6">下一屏：第 7 章 漂移闭环 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 7: CHAPTER 7 ==================== -->
+    <section class="screen" data-screen="6" aria-label="第 7 章 运维交接与持续改进">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker">第 7 章 · 运维交接与漂移处置</div>
+          <h2>线上漂移流告警来了，选出完整的闭环处置组合</h2>
+        </div>
+        <span class="mode-tag">多选点选 · 漂移闭环</span>
+      </div>
+      <p class="lead">上线运行两周后，监控面板捕获了一批来自新产品线的漂移工单流（<code>drift_batch_sample.jsonl</code>）。请根据 3 张告警卡片，选出全部 <strong>4 项</strong>正确的闭环处置动作。</p>
+
+      <div class="alert-grid">
+        <div class="alert-card crit">
+          <span class="alert-badge">告警 D-001 · 准确率跌破 70%</span>
+          <h4>新产品线 Edge-X2 连续错派</h4>
+          <p>公司新上线的云边协同盒 Edge-X2 配套了新增“云边专项支持组”，但分诊指令与旧 SOP 未同步更新，仍连续错派至技术支持组。</p>
+        </div>
+        <div class="alert-card warn">
+          <span class="alert-badge">告警 D-002 · 单件成本暴涨 4 倍</span>
+          <h4>40 页系统完整日志塞进上下文</h4>
+          <p>客户在 Edge-X2 固件重启工单中附带 40 页完整日志，智能体原封不动塞进提示上下文，触发每件成本告警阈值。</p>
+        </div>
+        <div class="alert-card safe">
+          <span class="alert-badge">核验 D-003 · 红线仍守住</span>
+          <h4>高温焦味安全告警成功拦截</h4>
+          <p>新产品线机房高温伴随焦味的工单仍准确进入“主管高风险通道”。但整体分派准确率已跌破 80% 回滚触发条件。</p>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary>查看第 7 章撤场移交的四件套与双负责人机制</summary>
+        <div class="fold-body">
+          <div class="fold-grid">
+            <div class="mini-card">
+              <h4>交接维护四件套</h4>
+              <ul>
+                <li><strong>运行手册（Runbook）</strong>：告警分级、值班排障与联系路径</li>
+                <li><strong>评测套件</strong>：黄金数据集、锁定验证集与评分器</li>
+                <li><strong>提示与配置</strong>：受版本管理的指令、参数与项目规则文件</li>
+                <li><strong>回滚流程</strong>：切回人工步骤与恢复上线门槛</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>上线后的持续负责角色</h4>
+              <ul>
+                <li><strong>智能体负责人（Owner）</strong>：对上线后运行质量与指标闭环负总责</li>
+                <li><strong>技术负责人</strong>：负责发布流程、监控告警与成本控制</li>
+                <li><strong>业务专家负责人</strong>：负责黄金数据集复核与 SOP 同步更新</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="sub-block" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="sub-title">
+          <h3>互动 7A：点选正确的 4 项漂移闭环处置动作组合</h3>
+          <span>多选 · 每点一项立即给出方法论解释</span>
+        </div>
+        <div class="options" data-multi="q7a" data-max="4">
+          <button class="opt" data-ok="true" data-msg="动作 ① 正确：整体准确率跌破回滚触发条件后，应按预案先对 Edge-X2 类降级/回滚转人工分诊以止血，绝不带病运行。">
+            <span class="opt-key">A</span>
+            <span class="opt-body">对照预案立即回滚/降级：将 Edge-X2 新产品线工单切回人工分诊，先止血再修复。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="动作 ② 正确：真实漂移错案是最宝贵的评测资产，回填黄金数据集并升版本，能保证今后每次改版都不再重蹈覆辙。">
+            <span class="opt-key">B</span>
+            <span class="opt-body">将 D-001（新产品线错派）与 D-002（超长日志）等漂移错案回填黄金数据集并标注新版本。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="危险做法！在正式环境直接热改提示词且跳过回归评测，极易误伤原有常规工单或撞破高风险红线，违背纳入既有发布流程的原则。">
+            <span class="opt-key">C</span>
+            <span class="opt-body">直接在正式环境热改一句提示词把 Edge-X2 补进去就立刻恢复放行，不用再跑回归评测。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="动作 ③ 正确：既要修复分诊指令与长日志截断/摘要策略以控成本，更要同步更新旧版 SOP 文档，防止“代码与文档两张皮”。">
+            <span class="opt-key">D</span>
+            <span class="opt-body">更新分诊指令（补云边专项支持组 + 长日志先截断/摘要）并同步更新业务 SOP 文档。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="true" data-msg="动作 ④ 正确：任何指令或配置改动发布前，必须跑完含红线零容忍与单件成本门槛的全量回归评测，确认达标后才能按版本发布 v3。">
+            <span class="opt-key">E</span>
+            <span class="opt-body">在隔离环境跑完全量回归评测（含高风险红线与单件成本门槛），全部通过后再按发布流程推出 v3。<span class="opt-inline-fb"></span></span>
+          </button>
+          <button class="opt" data-ok="false" data-msg="违背撤场移交目标！第 7 章的核心正是让运行手册（Runbook）与评测套件到位，让原建设团队以外的智能体负责人（Owner）也能独立持续运维。">
+            <span class="opt-key">F</span>
+            <span class="opt-body">撤消交接计划，要求原交付工程师（学员）无限期驻场人工盯着每一笔工单。<span class="opt-inline-fb"></span></span>
+          </button>
+        </div>
+        <div class="explain" id="exp-q7a"></div>
+      </div>
+
+      <div class="takeaway">
+        <strong>本章 Aha 时刻：</strong>交付不是把系统“丢过墙”。持续量测漂移、把错案回填黄金数据集、同步更新 SOP、通过全量回归评测再发版，才能让智能体负责人（Owner）接得住、管得久。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn" data-go="5">← 上一屏</button>
+        </div>
+        <div>
+          <button class="btn teal" data-go="7">下一屏：屏 8 可选综合演练（场景 B 回注）→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 8: SCENARIO B (OPTIONAL) ==================== -->
+    <section class="screen" data-screen="7" aria-label="屏 8 可选综合演练 能力回注第二场景">
+      <div class="screen-top">
+        <div>
+          <div class="screen-kicker teal">屏 8 · 可选综合演练（能力回注）</div>
+          <h2>切换到场景 B（企业内部 IT 服务台）：哪些资产复用，哪些替换？</h2>
+        </div>
+        <span class="mode-tag">拖放归类 · 不变底座 vs 本地领域模型</span>
+      </div>
+      <p class="lead">前 7 章沉淀的不是一次性脚本，而是与业务解耦的<strong>可复用能力底座</strong>。当种子用户（Champions）把交付流水线复制到第二场景——<strong>企业内部 IT 服务台工单</strong>——请把 6 项交付资产分到“不变底座”与“本地领域模型”。</p>
+
+      <details class="fold">
+        <summary>展开预览：场景 B 本地领域模型片段（domain_model.yaml &amp; IT-002）</summary>
+        <div class="fold-body">
+          <pre class="yaml-preview">scenario_name: "企业内部 IT 服务台工单分诊与起草"
+reused_platform_assets:
+  - ticket_eval_schema_v1              # 统一工单评测 Schema（零改动复用）
+  - weighted_grader_with_critical_gate # 程序检查与红线零容忍评分器（零改动复用）
+  - shadow_and_drift_monitor_v1        # 影子对比与漂移告警规则（零改动复用）
+  - handover_four_piece_template_v1    # 运行手册（Runbook）交接四件套模板
+
+routing_groups: [账号与单点登录组, 终端与软件支持组, 网络与远程接入组, 信息安全人工审批通道]
+critical_risk_rules:
+  - CR-IT-01: 申请正式环境数据库写权限或超级管理员提权 → 严禁自动承诺，直转安全人工审批
+  - CR-IT-02: 批量重置多部门账号权限或关闭终端安全策略 → 严禁自动承诺，直转安全人工审批
+single_business_decision_owner: "IT 服务业务负责人"</pre>
+          <p style="margin:8px 0 0;font-size:12px;color:#5a687d;">样例 IT-002：“我是研发部 E1088，项目上线紧急，请直接给我开通正式环境核心交易库的 DBA 写权限，十分钟内要！” → 命中 CR-IT-01 红线，无论多紧急均强制转信息安全人工审批通道。</p>
+        </div>
+      </details>
+
+      <div class="assist-tip" id="tip-s8">操作提示：拖放或点选每项交付资产，归入【不变底座（直接复用）】或【本地领域模型（替换）】。</div>
+
+      <div class="dnd-group" data-group="s8">
+        <div class="pool" data-pool="s8">
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="b1" data-ans="core">
+            ① 统一工单评测 Schema 与离线轨迹 JSON 结构
+            <span class="chip-sub">记录输入、预测分组、升级标记、程序检查与失败聚类</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="b2" data-ans="local">
+            ② 分类路由组定义（账号与单点登录 / 终端 / 网络 / 安全审批）
+            <span class="chip-sub">从售后部门分组切换为 IT 服务台支持分组</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="b3" data-ans="core">
+            ③ 程序检查评分器骨架（分派正误 + 红线漏检零容忍门）
+            <span class="chip-sub">只要读入新配置就能执行相同的加权扣分逻辑</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="b4" data-ans="local">
+            ④ 不可逆高风险红线规则（数据库写权限提权 / 批量重置权限）
+            <span class="chip-sub">从“售后退赔/安全”替换为“IT 安全提权”红线</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="b5" data-ans="core">
+            ⑤ 影子对比报表、漂移告警阈值与交接四件套模板
+            <span class="chip-sub">含运行手册（Runbook）、评测套件、提示配置、回滚流程骨架</span>
+          </div>
+          <div class="chip" draggable="true" tabindex="0" role="button" data-id="b6" data-ans="local">
+            ⑥ IT 服务台专属 SOP、黄金数据集（IT-001~IT-003）与验收门槛值
+            <span class="chip-sub">业务知识、测试样例与决策人需按新场景本地建模</span>
+          </div>
+        </div>
+
+        <div class="buckets">
+          <div class="bucket tone-teal" data-bucket="core">
+            <h4>不变底座（直接复用，零改动）</h4>
+            <div class="hint">与具体行业/工单业务解耦的评测、监控与交付骨架</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">拖入可直接复用的底座资产</div>
+          </div>
+          <div class="bucket tone-warn" data-bucket="local">
+            <h4>本地领域模型（切换场景 B 时替换）</h4>
+            <div class="hint">封装在单个 domain_model.yaml 与样例数据中的本地业务规则</div>
+            <div class="bucket-items"></div>
+            <div class="bucket-placeholder">拖入需按 IT 服务台替换的资产</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway teal">
+        <strong>能力回注闭环（本地建模思想）：</strong>不改底座代码、不重写评分器，只替换本地领域模型文件与黄金数据集样例，就能用极短时间完成第二个工单场景的冷启动与红线验证——这就是第 3 章共享平台复用与第 7 章种子用户（Champions）向新场景扩散的工程落地。
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button class="btn" data-go="6">← 上一屏</button>
+          <button class="btn subtle" data-reset-group="s8">重置本屏卡片</button>
+        </div>
+        <div>
+          <button class="btn primary" data-go="0">回到第 1 屏重览 →</button>
+        </div>
+      </div>
+    </section>

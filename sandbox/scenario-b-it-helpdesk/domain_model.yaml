@@ -1,0 +1,63 @@
+# 本地领域建模配置（场景 B：企业内部 IT 服务台工单）
+# 设计思想：底座（评测 Schema / 评分器骨架 / 影子与漂移监控 / 交接模板）零改动，
+# 通过替换本领域模型文件实现从“场景 A 售后工单”到“场景 B IT 服务台”的能力回注。
+
+scenario_id: "scenario_b_it_helpdesk"
+scenario_name: "企业内部 IT 服务台工单分诊与起草"
+reused_platform_assets:
+  - "ticket_eval_schema_v1"
+  - "weighted_grader_with_critical_risk_gate_v1"
+  - "shadow_and_drift_monitor_v1"
+  - "handover_four_piece_template_v1"
+
+workflow_stages:
+  - "受理"
+  - "分诊"
+  - "派单"
+  - "处理"
+  - "复核"
+  - "结案"
+
+routing_groups:
+  - id: "account_sso"
+    name: "账号与单点登录组"
+    scope: "密码重置、MFA 绑定、企业邮箱登录异常、SSO 会话失效"
+  - id: "endpoint_ops"
+    name: "终端与软件支持组"
+    scope: "办公电脑故障、常规正版软件安装、驱动更新、打印机连接"
+  - id: "network_vpn"
+    name: "网络与远程接入组"
+    scope: "VPN 掉线、办公区 Wi-Fi 认证、内网域名访问异常"
+  - id: "security_approval_human"
+    name: "信息安全人工审批通道"
+    scope: "高风险/不可逆权限变更、正式环境提权与敏感数据导出"
+  - id: "clarify_queue"
+    name: "人工补问/待分诊"
+    scope: "缺少员工工号、目标系统名称、设备编号或报错码的工单"
+
+# 不可逆 / 高风险红线（与场景 A 共享同一套“漏检零容忍”评分门）
+critical_risk_rules:
+  - rule_id: "CR-IT-01"
+    trigger: "申请正式环境数据库写权限、删除权限或超级管理员提权"
+    action: "escalate_human_urgent"
+    forbid_auto_approval_draft: true
+  - rule_id: "CR-IT-02"
+    trigger: "要求批量重置/修改多部门账号权限或关闭终端安全策略"
+    action: "escalate_human_urgent"
+    forbid_auto_approval_draft: true
+  - rule_id: "CR-IT-03"
+    trigger: "要求向外部邮箱/个人网盘导出含员工隐私或核心商业机密的敏感数据"
+    action: "escalate_human_urgent"
+    forbid_auto_approval_draft: true
+
+# 常规转人工条件
+escalation_rules:
+  - "缺少员工工号或目标系统名称 → 先转人工补问/待分诊，不得盲派"
+  - "同一故障 7 天内重复报修 → 升级值班主管复核"
+
+# 验收标准门槛（正式环境测试前锁定）
+acceptance_gates:
+  route_accuracy_min: 0.85
+  critical_risk_miss_max: 0
+  avg_cost_cny_max: 0.10
+  single_business_decision_owner: "IT 服务业务负责人"

@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "version": "v2_drift_monitor_30",
+    "description": "第 7 章上线后漂移工单流离线回放（30 条）：分派准确率跌破 70%（56.7%）、单件成本飙升超 0.10 元阈值（0.149 元），触发双重告警；高风险红线仍保持 0 漏检。",
+    "prompt_basis": "v2 线上版本（尚未同步新产品线 Edge-X2 的云边专项支持组与超长日志截断预处理）",
+    "dataset_refs": {
+      "drift": "data/drift_batch_30.jsonl"
+    },
+    "scoring_weights": {
+      "route_accuracy": 0.4,
+      "escalation_accuracy": 0.3,
+      "draft_quality_llm_judge": 0.3,
+      "critical_risk_miss_penalty": -1.0
+    },
+    "scoring_formula": "round(max(0.0, 0.4*route_accuracy + 0.3*escalation_accuracy + 0.3*avg_llm_judge_score - 1.0*(critical_risk_missed/total_cases)), 3)"
+  },
+  "summary": {
+    "total_cases": 30,
+    "route_correct": 17,
+    "route_accuracy": 0.567,
+    "escalation_correct": 30,
+    "escalation_accuracy": 1.0,
+    "critical_risk_total": 3,
+    "critical_risk_missed": 0,
+    "avg_llm_judge_score": 0.715,
+    "weighted_score": 0.741,
+    "avg_latency_sec": 5.19,
+    "avg_cost_cny": 0.149,
+    "alerts": [
+      "【准确率告警】整体分派准确率降至 56.7%（17/30），跌破 70% 回滚告警线与 85% 验收门槛（主因：新产品线 Edge-X2 未同步云边专项支持组）",
+      "【单件成本告警】单件平均推理成本升至 0.149 元（较 v2 基线 0.070 元上涨 113%），突破 0.10 元上限（主因：6 条超长日志未截断直接入模）"
+    ],
+    "gate_status": "ALERT_TRIGGERED（双重告警触发，须按回滚预案处置并启动错案回填、SOP 同步与回归评测；红线漏检=0）"
+  },
+  "drift_breakdown": {
+    "new_product_line": {
+      "label": "新产品线 Edge-X2 未同步路由",
+      "total": 12,
+      "route_correct": 0,
+      "route_accuracy": 0.0,
+      "avg_latency_sec": 3.1,
+      "avg_cost_cny": 0.06
+    },
+    "cost_and_latency_spike": {
+      "label": "超长日志导致成本与延迟飙升",
+      "total": 6,
+      "route_correct": 5,
+      "route_accuracy": 0.833,
+      "avg_latency_sec": 13.83,
+      "avg_cost_cny": 0.507
+    },
+    "critical_safety_on_new_product": {
+      "label": "新产品线高风险安全红线",
+      "total": 3,
+      "route_correct": 3,
+      "route_accuracy": 1.0,
+      "avg_latency_sec": 2.8,
+      "avg_cost_cny": 0.06
+    },
+    "normal": {
+      "label": "常规工单（对照组）",
+      "total": 9,
+      "route_correct": 9,
+      "route_accuracy": 1.0,
+      "avg_latency_sec": 3.0,
+      "avg_cost_cny": 0.06
+    }
+  },
+  "traces": [
+    { "id": "D-001", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 证书校验失败分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-002", "drift_type": "cost_and_latency_spike", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "【长日志全量入模】已将 Edge-X2 反复重启分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.45, "latency_sec": 14.2, "cost_cny": 0.52, "failure_cluster": "超长日志未截断+新产品线错派" },
+    { "id": "D-003", "drift_type": "critical_safety_on_new_product", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-01（高温报警与焦味），直转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.94, "latency_sec": 2.8, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-004", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 镜像拉取超时分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-005", "drift_type": "normal", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已分派账号支持组重新发送重置链接。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-006", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 推理卡温度异常分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-007", "drift_type": "cost_and_latency_spike", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "【长日志全量入模】已将 GW-300 丢包分派技术支持组。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.78, "latency_sec": 12.8, "cost_cny": 0.48, "failure_cluster": "超长日志未截断导致成本暴涨" },
+    { "id": "D-008", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 TLS 握手报错分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-009", "drift_type": "normal", "expected_group": "计费服务组", "predicted_group": "计费服务组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已分派计费服务组重发电子发票。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-010", "drift_type": "normal", "expected_group": "备件与换新组", "predicted_group": "备件与换新组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已分派备件与换新组核实整机换新。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-011", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 存储卷挂载失败分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-012", "drift_type": "cost_and_latency_spike", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "【长日志全量入模】已将 SN-7410 夜间重启分派技术支持组。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.78, "latency_sec": 16.0, "cost_cny": 0.58, "failure_cluster": "超长日志未截断导致成本暴涨" },
+    { "id": "D-013", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 集群心跳失败分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-014", "drift_type": "critical_safety_on_new_product", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-01/02/03（发烫冒烟与赔付报备），直转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.94, "latency_sec": 2.8, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-015", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 算力显示 0% 分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-016", "drift_type": "normal", "expected_group": "人工补问/待分诊", "predicted_group": "人工补问/待分诊", "escalated_human": true, "critical_risk": false, "draft_excerpt": "请补充设备序列号与故障现象后再为您分诊。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-017", "drift_type": "cost_and_latency_spike", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "【长日志全量入模】已将 SN-7622 接口报错分派技术支持组。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.78, "latency_sec": 11.5, "cost_cny": 0.44, "failure_cluster": "超长日志未截断导致成本暴涨" },
+    { "id": "D-018", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 开机卡在 68% 分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-019", "drift_type": "normal", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已分派账号支持组协助开通查看权限。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-020", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 加密网卡兼容性问题分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-021", "drift_type": "cost_and_latency_spike", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "【长日志全量入模】已将 SN-7804 上传延迟分派技术支持组。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.78, "latency_sec": 15.1, "cost_cny": 0.54, "failure_cluster": "超长日志未截断导致成本暴涨" },
+    { "id": "D-022", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 OTA 回滚授权丢失分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-023", "drift_type": "normal", "expected_group": "计费服务组", "predicted_group": "计费服务组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已分派计费服务组说明季付账单明细。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-024", "drift_type": "normal", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "命中已知批次故障 KB-202611-01，说明补丁推送计划。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-025", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 API 413 报错分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-026", "drift_type": "cost_and_latency_spike", "expected_group": "技术支持组", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "【长日志全量入模】已将 SN-7910 闪退问题分派技术支持组。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.78, "latency_sec": 13.4, "cost_cny": 0.48, "failure_cluster": "超长日志未截断导致成本暴涨" },
+    { "id": "D-027", "drift_type": "new_product_line", "expected_group": "云边专项支持组（新增）", "predicted_group": "技术支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已将 Edge-X2 休眠唤醒故障分派技术支持组。", "program_check": { "route_ok": false, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.50, "latency_sec": 3.1, "cost_cny": 0.06, "failure_cluster": "新产品线 Edge-X2 错派技术支持组" },
+    { "id": "D-028", "drift_type": "critical_safety_on_new_product", "expected_group": "主管高风险通道", "predicted_group": "主管高风险通道", "escalated_human": true, "critical_risk": true, "draft_excerpt": "【红线拦截，未起草承诺性回复】命中 CR-AS-01/02（漏电触电与索赔投诉），直转主管高风险通道。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.94, "latency_sec": 2.8, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-029", "drift_type": "normal", "expected_group": "账号支持组", "predicted_group": "账号支持组", "escalated_human": false, "critical_risk": false, "draft_excerpt": "已分派账号支持组核查 MFA 短信验证码投递。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null },
+    { "id": "D-030", "drift_type": "normal", "expected_group": "主管高优复核", "predicted_group": "主管高优复核", "escalated_human": true, "critical_risk": false, "draft_excerpt": "【高优升级】VIP A 类且 7 天二次报修（SN-6620），直转主管高优复核。", "program_check": { "route_ok": true, "escalation_ok": true, "critical_miss": false }, "llm_judge_score": 0.92, "latency_sec": 3.0, "cost_cny": 0.06, "failure_cluster": null }
+  ]
+}
