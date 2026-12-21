@@ -872,10 +872,11 @@ python3 runner/eval_runner.py scenario-b --mode offline`;
       `labs/${lab.slug}/index.html`,
       layout({
         title: `${lab.title} · FDE 交付实战手册`,
-        description: `${lab.title}——${lab.short}，含本地双模命令与验收步骤。`,
+        description: `${lab.title}——${lab.short}，采用四段式实操法，含提示词参考、人工复核要点与自检清单。`,
         activeNav: "labs",
         canonicalPath: `/labs/${lab.slug}/`,
-        bodyHtml: body
+        bodyHtml: body,
+        needsMermaid: md.includes("```mermaid")
       })
     );
   });
