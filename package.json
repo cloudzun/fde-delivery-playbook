@@ -6,12 +6,16 @@
   "scripts": {
     "build": "npm --prefix site run build",
     "dev": "npm --prefix site run dev",
-    "install:site": "npm --prefix site install"
+    "install:site": "npm --prefix site install",
+    "deploy": "npm --prefix site run build && wrangler deploy"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/cloudzun/fde-delivery-playbook.git"
   },
   "homepage": "https://fde-playbook.huaqloud.com",
-  "author": "程尊华 (Cheng Zunhua)"
+  "author": "程尊华 (Cheng Zunhua)",
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
 }
