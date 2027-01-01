@@ -295,11 +295,12 @@ function layout({ title, description, activeNav, canonicalPath, bodyHtml, extraC
   <footer class="site-footer">
     <div class="wrap foot-row">
       <div>FDE 交付实战手册 · 开源中文教程与沙盒 ｜ 基于 Anthropic 公开方法论独立整理（非官方）</div>
-      <div>作者：<a href="/about/">程尊华</a> ｜ 微信 <code>flagzun</code> ｜ <a href="mailto:fde@huaqloud.com">fde@huaqloud.com</a> ｜ 文档 <a href="${GITHUB_URL}/blob/main/LICENSE-CONTENT" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · 代码 <a href="${GITHUB_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></div>
+      <div>作者：<a href="/about/">程尊华</a> ｜ 微信 <code>flagzun</code> ｜ <a href="mailto:info@cloudzun.com">info@cloudzun.com</a> ｜ <a href="https://www.huaqloud.com" target="_blank" rel="noopener noreferrer">讲师官网 ↗</a> ｜ 文档 <a href="${GITHUB_URL}/blob/main/LICENSE-CONTENT" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · 代码 <a href="${GITHUB_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></div>
     </div>
   </footer>
 
   ${scripts}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"72f03345f82e4fa69b0f49a4080e5a50"}'></script>
 </body>
 </html>
 `;
@@ -897,9 +898,11 @@ function buildAbout() {
       </p>
       <div class="contact-row">
         <span class="contact-chip">微信：<code>flagzun</code> <button type="button" data-copy-text="flagzun">复制</button></span>
-        <span class="contact-chip">邮箱：<a href="mailto:fde@huaqloud.com">fde@huaqloud.com</a> <button type="button" data-copy-text="fde@huaqloud.com">复制</button></span>
+        <span class="contact-chip">邮箱：<a href="mailto:info@cloudzun.com">info@cloudzun.com</a> <button type="button" data-copy-text="info@cloudzun.com">复制</button></span>
         <span class="contact-chip">常驻地：上海</span>
-        <a class="btn btn-primary btn-sm" href="${MAIN_SITE_URL}" target="_blank" rel="noopener noreferrer">访问原创 FDE 课程主站 ↗</a>
+        <a class="btn btn-primary btn-sm" href="https://www.huaqloud.com" target="_blank" rel="noopener noreferrer">讲师官网与 45 门课程目录 ↗</a>
+        <a class="btn btn-secondary btn-sm" href="https://www.cloudzun.com" target="_blank" rel="noopener noreferrer">cloudzun.com ↗</a>
+        <a class="btn btn-secondary btn-sm" href="${MAIN_SITE_URL}" target="_blank" rel="noopener noreferrer">FDE 课程门户 ↗</a>
       </div>
     </div>
 
@@ -932,7 +935,7 @@ function buildAbout() {
 
     <div class="panel">
       <h3>商用授权与联系合作</h3>
-      <p>个人学习与非营利分享均可自由使用（须署名并遵循 CC BY-NC-SA 4.0）。如需<strong>商业培训授权、企业内训、沙盒定制或试点陪跑</strong>，欢迎通过微信 <code>flagzun</code> 或邮件 <a href="mailto:fde@huaqloud.com">fde@huaqloud.com</a> 联系。</p>
+      <p>个人学习与非营利分享均可自由使用（须署名并遵循 CC BY-NC-SA 4.0）。如需<strong>商业培训授权、企业内训、沙盒定制或试点陪跑</strong>，欢迎通过微信 <code>flagzun</code> 或邮件 <a href="mailto:info@cloudzun.com">info@cloudzun.com</a> 联系，或前往 <a href="https://www.huaqloud.com" target="_blank" rel="noopener noreferrer">www.huaqloud.com</a> / <a href="https://www.cloudzun.com" target="_blank" rel="noopener noreferrer">www.cloudzun.com</a> 查看完整课程体系与履历。</p>
     </div>
   `;
 
