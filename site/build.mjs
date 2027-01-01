@@ -987,6 +987,72 @@ function copyAssets() {
   );
 }
 
+function buildSeoAndLlmFiles() {
+  const today = new Date().toISOString().slice(0, 10);
+  const paths = [
+    "/",
+    "/guide/",
+    "/guide/outline/",
+    ...GUIDE_CHAPTERS.map((c) => `/guide/${c.slug}/`),
+    "/lab/",
+    "/labs/",
+    ...LAB_MANUALS.map((l) => `/labs/${l.slug}/`),
+    "/about/"
+  ];
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...paths.map((p) => `  <url><loc>${SITE_URL}${p}</loc><lastmod>${today}</lastmod></url>`),
+    "</urlset>",
+    ""
+  ].join("\n");
+  fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), xml, "utf-8");
+
+  const robots = `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  fs.writeFileSync(path.join(DIST_DIR, "robots.txt"), robots, "utf-8");
+
+  const llms = [
+    "# FDE 交付实战手册 · 开源 AI 智能体 7 步交付方法论与交互演练",
+    "",
+    "> 聚焦单个企业 AI 智能体项目的 7 步端到端交付闭环：7 章交付实战手册、8 屏交互演练、9 份实验与引导卡及可运行双模评测沙盒，帮助团队从用例筛选走到上线签核与运维交接。",
+    "",
+    `- 主站点：${SITE_URL}/`,
+    `- 站点地图：${SITE_URL}/sitemap.xml`,
+    `- 开源仓库：${GITHUB_URL}`,
+    "- 作者与讲师：程尊华（企业级 AI 与云原生实战讲师，常驻上海）",
+    "- 联系与内训合作：info@cloudzun.com · 微信 `flagzun`",
+    "- 讲师官网：https://www.huaqloud.com/ · https://www.cloudzun.com/",
+    "- 许可协议：文档与数据 CC BY-NC-SA 4.0 · 代码 MIT",
+    "",
+    "## 核心入口",
+    "",
+    `- [首页](${SITE_URL}/): 7 步交付闭环全景与交付产物一览`,
+    `- [7 章交付手册总览](${SITE_URL}/guide/): 完整方法论与质量门禁`,
+    `- [课程大纲](${SITE_URL}/guide/outline/): 完整知识框架与课时安排`,
+    `- [8 屏交互演练沙盒](${SITE_URL}/lab/): 在线逐步演练 7 步交付与能力回注`,
+    `- [实验手册总览](${SITE_URL}/labs/): 8 个分步实验与线下引导卡`,
+    `- [关于作者与开源声明](${SITE_URL}/about/): 讲师背景、合作方式与开源协议`,
+    "",
+    "## 7 章交付实战手册",
+    "",
+    ...GUIDE_CHAPTERS.map((c) => `- [${c.title}](${SITE_URL}/guide/${c.slug}/): ${c.summary}（产物：${c.deliverable}）`),
+    "",
+    "## 实验手册与引导卡",
+    "",
+    ...LAB_MANUALS.map((l) => `- [${l.title}](${SITE_URL}/labs/${l.slug}/): ${l.short}`),
+    "",
+    "## 同系列关联站点",
+    "",
+    `- [FDE 课程体系总门户](${MAIN_SITE_URL}): 原创 FDE 完整课程体系与 2–7 天企业内训`,
+    "- [FDE-102 实战教科书（Echo 与 Delta）](https://fde-102.huaqloud.com/): 17 章完整 FDE 教科书与六大主实操",
+    "- [FDE-102 多行业本体复用平台 Demo](https://fde-demo.huaqloud.com/): 1 套元本体底座 × 5 大政企行业在线演示",
+    "- [FDE-105 通用基础教程（L1）](https://fde-105.huaqloud.com/): 基于中国信通院 FDE 报告的 L1 通用基础教程",
+    ""
+  ].join("\n");
+  fs.writeFileSync(path.join(DIST_DIR, "llms.txt"), llms, "utf-8");
+}
+
 function main() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   ensureDir(DIST_DIR);
@@ -997,6 +1063,7 @@ function main() {
   buildLabs();
   buildAbout();
   build404();
+  buildSeoAndLlmFiles();
   console.log("Built site successfully into", DIST_DIR);
 }
 
