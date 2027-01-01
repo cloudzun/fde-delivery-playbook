@@ -295,7 +295,7 @@ function layout({ title, description, activeNav, canonicalPath, bodyHtml, extraC
   <footer class="site-footer">
     <div class="wrap foot-row">
       <div>FDE 交付实战手册 · 开源中文教程与沙盒 ｜ 基于 Anthropic 公开方法论独立整理（非官方）</div>
-      <div>作者：<a href="/about/">程尊华</a> ｜ 微信 <code>flagzun</code> ｜ <a href="mailto:info@cloudzun.com">info@cloudzun.com</a> ｜ <a href="https://www.huaqloud.com" target="_blank" rel="noopener noreferrer">讲师官网 ↗</a> ｜ 文档 <a href="${GITHUB_URL}/blob/main/LICENSE-CONTENT" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · 代码 <a href="${GITHUB_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></div>
+      <div>作者：<a href="/about/">程尊华 (Abraham Cheng)</a> ｜ 微信 <code>flagzun</code> ｜ <a href="mailto:info@cloudzun.com">info@cloudzun.com</a> ｜ <a href="https://www.huaqloud.com" target="_blank" rel="noopener noreferrer">程尊华 · HuaQloud 官网 ↗</a> ｜ 文档 <a href="${GITHUB_URL}/blob/main/LICENSE-CONTENT" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · 代码 <a href="${GITHUB_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></div>
     </div>
   </footer>
 
@@ -888,7 +888,7 @@ function buildAbout() {
   const body = `
     <div class="about-hero">
       <div class="eyebrow">// ABOUT AUTHOR &amp; OPEN SOURCE</div>
-      <h1>程尊华（Cheng Zunhua）</h1>
+      <h1>程尊华 (Abraham Cheng) · CloudZun</h1>
       <div class="about-role">原微软（中国）解决方案技术专家（TSP） · 前埃森哲技术经理 · 独立课程研发与企业内训讲师</div>
       <p>
         2000 年起深耕企业级 IT 技术与赋能交付，累计授课 <strong>10,000+ 小时</strong>，服务超过 <strong>14,000 名</strong>技术骨干与管理者，长期覆盖金融、电信、能源与制造等行业客户。
@@ -900,8 +900,8 @@ function buildAbout() {
         <span class="contact-chip">微信：<code>flagzun</code> <button type="button" data-copy-text="flagzun">复制</button></span>
         <span class="contact-chip">邮箱：<a href="mailto:info@cloudzun.com">info@cloudzun.com</a> <button type="button" data-copy-text="info@cloudzun.com">复制</button></span>
         <span class="contact-chip">常驻地：上海</span>
-        <a class="btn btn-primary btn-sm" href="https://www.huaqloud.com" target="_blank" rel="noopener noreferrer">讲师官网与 45 门课程目录 ↗</a>
-        <a class="btn btn-secondary btn-sm" href="https://www.cloudzun.com" target="_blank" rel="noopener noreferrer">cloudzun.com ↗</a>
+        <a class="btn btn-primary btn-sm" href="https://www.huaqloud.com" target="_blank" rel="noopener noreferrer">程尊华 (Abraham Cheng) · 讲师官网与 45 门课程目录 ↗</a>
+        <a class="btn btn-secondary btn-sm" href="https://www.cloudzun.com" target="_blank" rel="noopener noreferrer">程尊华 · CloudZun 官网 ↗</a>
         <a class="btn btn-secondary btn-sm" href="${MAIN_SITE_URL}" target="_blank" rel="noopener noreferrer">FDE 课程门户 ↗</a>
       </div>
     </div>
